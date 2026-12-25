@@ -2,7 +2,7 @@
 
 @theme {
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: "Rubik Dirt", "Plus Jakarta Sans", sans-serif;
+  --font-display: "New Rocker", "Plus Jakarta Sans", sans-serif;
   --color-canvas: #FCFCFC;
   --color-ink: #0A0A0A;
   --color-muted: #6B6B6B;
@@ -63,6 +63,105 @@
   }
 }
 
+@keyframes ankhFloatSlow {
+  0%,
+  100% {
+    transform: translate3d(0, -9px, 0) rotate(-7deg);
+  }
+  50% {
+    transform: translate3d(0, 9px, 0) rotate(-2deg);
+  }
+}
+
+@keyframes ankhFloatAlt {
+  0%,
+  100% {
+    transform: translate3d(0, 7px, 0) rotate(8deg);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0) rotate(3deg);
+  }
+}
+
+@keyframes vinylSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes vinylSpinReverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes rapStarPulse {
+  0%,
+  100% {
+    transform: scale(0.84) rotate(0deg);
+    opacity: 0.42;
+  }
+  50% {
+    transform: scale(1.16) rotate(18deg);
+    opacity: 0.95;
+  }
+}
+
+@keyframes eqBeat1 {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  45% {
+    transform: scaleY(1);
+  }
+  70% {
+    transform: scaleY(0.54);
+  }
+}
+
+@keyframes eqBeat2 {
+  0%,
+  100% {
+    transform: scaleY(0.88);
+  }
+  35% {
+    transform: scaleY(0.35);
+  }
+  65% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes eqBeat3 {
+  0%,
+  100% {
+    transform: scaleY(0.48);
+  }
+  50% {
+    transform: scaleY(0.96);
+  }
+  80% {
+    transform: scaleY(0.28);
+  }
+}
+
+@keyframes rapDriftFloat {
+  0%,
+  100% {
+    transform: translate3d(0, -5px, 0) rotate(-4deg);
+  }
+  50% {
+    transform: translate3d(0, 6px, 0) rotate(4deg);
+  }
+}
+
 .animate-cap-float {
   animation: heroCapFloat 4s ease-in-out infinite;
   will-change: transform;
@@ -78,10 +177,67 @@
   will-change: transform;
 }
 
+.animate-ankh-float {
+  animation: ankhFloatSlow 5.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-ankh-float-alt {
+  animation: ankhFloatAlt 6.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-vinyl-spin {
+  animation: vinylSpin 24s linear infinite;
+  will-change: transform;
+}
+
+.animate-vinyl-spin-reverse {
+  animation: vinylSpinReverse 30s linear infinite;
+  will-change: transform;
+}
+
+.animate-rap-star {
+  animation: rapStarPulse 3.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-rap-drift {
+  animation: rapDriftFloat 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-eq-1 {
+  animation: eqBeat1 1.15s ease-in-out infinite;
+  transform-origin: bottom;
+  will-change: transform;
+}
+
+.animate-eq-2 {
+  animation: eqBeat2 0.95s ease-in-out infinite;
+  transform-origin: bottom;
+  will-change: transform;
+}
+
+.animate-eq-3 {
+  animation: eqBeat3 1.3s ease-in-out infinite;
+  transform-origin: bottom;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-cap-float,
   .animate-cloud-left,
-  .animate-cloud-right {
+  .animate-cloud-right,
+  .animate-ankh-float,
+  .animate-ankh-float-alt,
+  .animate-vinyl-spin,
+  .animate-vinyl-spin-reverse,
+  .animate-rap-star,
+  .animate-rap-drift,
+  .animate-eq-1,
+  .animate-eq-2,
+  .animate-eq-3 {
     animation: none !important;
     transform: none !important;
   }

@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ShoppingBag } from 'lucide-react';
 import { BRAND_NAME, HERO_THEMES, HeroTheme } from '../data/catalog';
+import { RapMotionGraphics } from './RapMotionGraphics';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -15,6 +16,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyThemeCap }) => {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const sectionRef = useRef<HTMLElement>(null);
+  const rapMotionRef = useRef<HTMLDivElement>(null);
   const titleParallaxRef = useRef<HTMLDivElement>(null);
   const capParallaxRef = useRef<HTMLDivElement>(null);
   const cloudFrontRef = useRef<HTMLDivElement>(null);
@@ -23,7 +25,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyThemeCap }) => {
 
   const activeTheme: HeroTheme = HERO_THEMES[activeIndex];
 
-  // Scroll animation: cumulus clouds billow upward/outward while the floating cap rises slowly over CAPITAL
+  // Scroll animation: cumulus clouds billow upward/outward while the floating cap rises slowly over ELNENX
   useEffect(() => {
     const prefersReduced =
       typeof window !== 'undefined' &&
@@ -40,6 +42,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyThemeCap }) => {
         },
       });
 
+      // Upper Ankh & rap motion graphics drift softly upward and fade out on scroll
+      if (rapMotionRef.current) {
+        tl.to(
+          rapMotionRef.current,
+          { y: -64, opacity: 0.18, ease: 'none' },
+          0
+        );
+      }
+
       // Giant title gently sinks and softens as the cap glides slowly over it
       if (titleParallaxRef.current) {
         tl.to(
@@ -49,7 +60,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyThemeCap }) => {
         );
       }
 
-      // Floating cap rises slowly upward right across the CAPITAL display word
+      // Floating cap rises slowly upward right across the ELNENX display word
       if (capParallaxRef.current) {
         tl.to(
           capParallaxRef.current,
@@ -58,7 +69,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyThemeCap }) => {
         );
       }
 
-      // Sculptural isometric pedestal lifts gently with its fading vertical columns
+      // Sculptural isometric pedestal lifts gently
       if (pedestalRef.current) {
         tl.to(pedestalRef.current, { y: -74, ease: 'none' }, 0);
       }
@@ -106,9 +117,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyThemeCap }) => {
         ))}
       </div>
 
-      {/* Primary 100svh Viewport Composition: Badge, CAPITAL, Floating Cap, Emerging Bottom Cube + Clouds, Controls */}
+      {/* Primary 100svh Viewport Composition: Upper Ankh/Rap Motion Graphics, Badge, ELNENX, Clean Floating Cap, Mid-Fading Cube + Clouds, Controls */}
       <div className="relative z-10 flex h-[100svh] min-h-[700px] w-full flex-col items-center px-4 pt-[94px] text-center sm:pt-[106px]">
-        {/* 1. Badge pill + Giant condensed rounded display title */}
+        {/* Upper Egyptian Rap & Ankh Motion Graphics Layer */}
+        <div
+          ref={rapMotionRef}
+          className="pointer-events-none absolute inset-x-0 top-0 z-[5] will-change-transform"
+        >
+          <RapMotionGraphics
+            themeId={activeTheme.id}
+            isDark={Boolean(activeTheme.isDark)}
+          />
+        </div>
+
+        {/* 1. Badge pill + Giant bold fierce rap display title */}
         <div
           ref={titleParallaxRef}
           className="relative z-10 flex flex-col items-center will-change-transform"
@@ -138,11 +160,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyThemeCap }) => {
           </div>
 
           <h1
-            className="font-display mt-3 select-none text-[18.5vw] leading-[0.9] tracking-[0.02em] transition-colors duration-500 ease-in-out sm:text-[14vw] md:text-[128px] lg:text-[152px]"
+            className="font-display mt-5 select-none text-[19vw] leading-[0.88] tracking-[0.04em] uppercase transition-colors duration-500 ease-in-out sm:mt-2.5 sm:text-[15vw] md:text-[138px] lg:text-[164px]"
             style={{
               color: activeTheme.titleColor,
               textShadow: activeTheme.isDark
-                ? '0 10px 30px rgba(0, 0, 0, 0.55)'
+                ? '0 10px 28px rgba(0, 0, 0, 0.6)'
                 : 'none',
             }}
           >
@@ -150,22 +172,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyThemeCap }) => {
           </h1>
         </div>
 
-        {/* 2. Floating 3/4 Cap (strictly above title layer so it rises slowly over ELNENX on scroll) */}
+        {/* 2. Clean Floating 3/4 Cap — ZERO shadow or glow underneath/behind so the cap floats purely on its own */}
         <div
           ref={capParallaxRef}
           className="relative z-30 mt-2 flex w-full items-center justify-center sm:mt-3 will-change-transform"
         >
-          {/* Soft atmospheric rim-glow behind jet-black cap so dark cutting details pop crisply on obsidian */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute left-1/2 top-1/2 h-[270px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full transition-opacity duration-500 sm:h-[320px] sm:w-[390px]"
-            style={{
-              opacity: activeTheme.isDark ? 1 : 0,
-              background:
-                'radial-gradient(circle, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.06) 46%, rgba(255,255,255,0) 74%)',
-            }}
-          />
-
           <div className="animate-cap-float relative h-[225px] w-[265px] sm:h-[268px] sm:w-[318px] md:h-[296px] md:w-[350px]">
             {HERO_THEMES.map((theme, idx) => (
               <img
@@ -176,16 +187,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyThemeCap }) => {
                 className="pointer-events-none absolute inset-0 h-full w-full object-contain transition-opacity duration-500 ease-in-out"
                 style={{
                   opacity: idx === activeIndex ? 1 : 0,
-                  filter: theme.isDark
-                    ? 'drop-shadow(0 28px 32px rgba(0, 0, 0, 0.72))'
-                    : 'drop-shadow(0 26px 26px rgba(10, 10, 10, 0.22))',
                 }}
               />
             ))}
           </div>
         </div>
 
-        {/* 3. Sculptural Frosted Isometric Cube Emerging from Bottom of Viewport + Volumetric Cumulus Clouds */}
+        {/* 3. Sculptural Isometric Cube Pedestal (fading smoothly from the middle downward) + Volumetric Cumulus Clouds */}
         <div className="pointer-events-none absolute inset-x-0 bottom-[-142px] flex flex-col items-center sm:bottom-[-165px]">
           {/* Back billowing cumulus cloud bank peeking above and behind the cube */}
           <div
@@ -198,11 +206,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyThemeCap }) => {
               alt=""
               referrerPolicy="no-referrer"
               className="animate-cloud-left h-[285px] w-full object-cover transition-opacity duration-500 sm:h-[350px]"
-              style={{ opacity: activeTheme.isDark ? 0.52 : 0.95 }}
+              style={{ opacity: activeTheme.isDark ? 0.5 : 0.95 }}
             />
           </div>
 
-          {/* Wide Isometric Frosted Pedestal emerging cleanly from bottom edge and continuing into soft vertical columns */}
+          {/* Wide Isometric Frosted Pedestal — crisp upper half, starts dissolving cleanly from the middle downward */}
           <div
             ref={pedestalRef}
             className="relative z-20 flex w-full justify-center will-change-transform"
@@ -231,7 +239,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyThemeCap }) => {
                     />
                   </linearGradient>
 
-                  {/* Left vertical column: sunlit face dissolving softly into #FCFCFC below fold */}
+                  {/* Left vertical face */}
                   <linearGradient
                     id={`cubeLeft-${activeTheme.id}`}
                     x1="0%"
@@ -240,11 +248,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyThemeCap }) => {
                     y2="100%"
                   >
                     <stop offset="0%" stopColor={activeTheme.cubeLeftTop} />
-                    <stop offset="52%" stopColor={activeTheme.cubeLeftBottom} />
-                    <stop offset="94%" stopColor="#FCFCFC" stopOpacity="0" />
+                    <stop offset="65%" stopColor={activeTheme.cubeLeftBottom} />
+                    <stop offset="100%" stopColor={activeTheme.cubeLeftBottom} stopOpacity="0" />
                   </linearGradient>
 
-                  {/* Right vertical column: deeper shaded facet creating sharp architectural depth */}
+                  {/* Right vertical face */}
                   <linearGradient
                     id={`cubeRight-${activeTheme.id}`}
                     x1="0%"
@@ -253,78 +261,84 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyThemeCap }) => {
                     y2="100%"
                   >
                     <stop offset="0%" stopColor={activeTheme.cubeRightTop} />
-                    <stop offset="56%" stopColor={activeTheme.cubeRightBottom} />
-                    <stop offset="94%" stopColor="#FCFCFC" stopOpacity="0" />
+                    <stop offset="65%" stopColor={activeTheme.cubeRightBottom} />
+                    <stop offset="100%" stopColor={activeTheme.cubeRightBottom} stopOpacity="0" />
                   </linearGradient>
 
-                  <filter
-                    id="pedestalCapGlow"
-                    x="-25%"
-                    y="-40%"
-                    width="150%"
-                    height="180%"
+                  {/* Vertical alpha mask: keeps upper half sharp and fades smoothly to invisible starting right from the middle */}
+                  <linearGradient
+                    id={`pedestalMidFadeGrad-${activeTheme.id}`}
+                    gradientUnits="userSpaceOnUse"
+                    x1="0"
+                    y1="18"
+                    x2="0"
+                    y2="340"
                   >
-                    <feGaussianBlur stdDeviation="16" />
-                  </filter>
+                    <stop offset="0%" stopColor="#FFFFFF" stopOpacity="1" />
+                    <stop offset="34%" stopColor="#FFFFFF" stopOpacity="0.96" />
+                    <stop offset="56%" stopColor="#FFFFFF" stopOpacity="0.34" />
+                    <stop offset="78%" stopColor="#FFFFFF" stopOpacity="0.06" />
+                    <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+                  </linearGradient>
+                  <mask id={`pedestalMidFade-${activeTheme.id}`}>
+                    <rect
+                      x="0"
+                      y="0"
+                      width="600"
+                      height="580"
+                      fill={`url(#pedestalMidFadeGrad-${activeTheme.id})`}
+                    />
+                  </mask>
                 </defs>
 
-                {/* Left continuous isometric face & fading vertical column */}
-                <polygon
-                  points="40,148 300,278 300,578 40,468"
-                  fill={`url(#cubeLeft-${activeTheme.id})`}
-                />
+                <g mask={`url(#pedestalMidFade-${activeTheme.id})`}>
+                  {/* Left continuous isometric face */}
+                  <polygon
+                    points="40,148 300,278 300,578 40,468"
+                    fill={`url(#cubeLeft-${activeTheme.id})`}
+                  />
 
-                {/* Right continuous shaded isometric face & fading vertical column */}
-                <polygon
-                  points="560,148 300,278 300,578 560,468"
-                  fill={`url(#cubeRight-${activeTheme.id})`}
-                />
+                  {/* Right continuous shaded isometric face */}
+                  <polygon
+                    points="560,148 300,278 300,578 560,468"
+                    fill={`url(#cubeRight-${activeTheme.id})`}
+                  />
 
-                {/* Top frosted diamond face */}
-                <polygon
-                  points="300,18 560,148 300,278 40,148"
-                  fill={`url(#cubeTop-${activeTheme.id})`}
-                />
+                  {/* Top frosted diamond face — clean surface with zero cap shadow ellipse */}
+                  <polygon
+                    points="300,18 560,148 300,278 40,148"
+                    fill={`url(#cubeTop-${activeTheme.id})`}
+                  />
 
-                {/* Soft ambient shadow centered on the top diamond */}
-                <ellipse
-                  cx="300"
-                  cy="144"
-                  rx="112"
-                  ry="36"
-                  fill="#0A0A0A"
-                  fillOpacity={activeTheme.isDark ? '0.32' : '0.06'}
-                  filter="url(#pedestalCapGlow)"
-                />
-
-                {/* Crisp specular architectural edges */}
-                <polyline
-                  points="40,148 300,278 560,148"
-                  fill="none"
-                  stroke={activeTheme.cubeEdge}
-                  strokeWidth="2.4"
-                />
-                <polyline
-                  points="40,148 300,18 560,148"
-                  fill="none"
-                  stroke={activeTheme.cubeEdge}
-                  strokeOpacity="0.65"
-                  strokeWidth="1.6"
-                />
-                <line
-                  x1="300"
-                  y1="278"
-                  x2="300"
-                  y2="500"
-                  stroke={activeTheme.cubeEdge}
-                  strokeOpacity="0.5"
-                  strokeWidth="1.8"
-                />
+                  {/* Crisp specular architectural edges */}
+                  <polyline
+                    points="40,148 300,278 560,148"
+                    fill="none"
+                    stroke={activeTheme.cubeEdge}
+                    strokeWidth="2.4"
+                  />
+                  <polyline
+                    points="40,148 300,18 560,148"
+                    fill="none"
+                    stroke={activeTheme.cubeEdge}
+                    strokeOpacity="0.65"
+                    strokeWidth="1.6"
+                  />
+                  <line
+                    x1="300"
+                    y1="278"
+                    x2="300"
+                    y2="410"
+                    stroke={activeTheme.cubeEdge}
+                    strokeOpacity="0.5"
+                    strokeWidth="1.8"
+                  />
+                </g>
               </svg>
             </div>
           </div>
 
-          {/* Front volumetric cumulus clouds wrapping the left shoulder and lower pedestal edges */}
+          {/* Front volumetric cumulus clouds wrapping the fading middle & lower pedestal edges */}
           <div
             ref={cloudFrontRef}
             aria-hidden="true"
