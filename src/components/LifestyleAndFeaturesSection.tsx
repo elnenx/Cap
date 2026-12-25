@@ -137,7 +137,7 @@ export const LifestyleAndFeaturesSection: React.FC<
           <div className="my-10 flex flex-col items-center sm:my-14">
             <img
               src="/assets/cap-black.png"
-              alt="Floating CAPITAL matte black cap"
+              alt="Floating ELNENX jet-black cutting rap cap"
               referrerPolicy="no-referrer"
               className="animate-cap-float h-auto w-[250px] object-contain drop-shadow-[0_22px_24px_rgba(10,10,10,0.2)] sm:w-[320px]"
             />

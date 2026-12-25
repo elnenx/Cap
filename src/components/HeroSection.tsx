@@ -138,28 +138,47 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyThemeCap }) => {
           </div>
 
           <h1
-            className="font-display mt-3 select-none text-[21.5vw] leading-[0.88] tracking-[-0.01em] transition-colors duration-500 ease-in-out sm:text-[15.5vw] md:text-[136px] lg:text-[164px]"
-            style={{ color: activeTheme.titleColor }}
+            className="font-display mt-3 select-none text-[18.5vw] leading-[0.9] tracking-[0.02em] transition-colors duration-500 ease-in-out sm:text-[14vw] md:text-[128px] lg:text-[152px]"
+            style={{
+              color: activeTheme.titleColor,
+              textShadow: activeTheme.isDark
+                ? '0 10px 30px rgba(0, 0, 0, 0.55)'
+                : 'none',
+            }}
           >
             {BRAND_NAME}
           </h1>
         </div>
 
-        {/* 2. Floating 3/4 Cap (strictly above title layer so it rises slowly over CAPITAL on scroll) */}
+        {/* 2. Floating 3/4 Cap (strictly above title layer so it rises slowly over ELNENX on scroll) */}
         <div
           ref={capParallaxRef}
           className="relative z-30 mt-2 flex w-full items-center justify-center sm:mt-3 will-change-transform"
         >
+          {/* Soft atmospheric rim-glow behind jet-black cap so dark cutting details pop crisply on obsidian */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[270px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full transition-opacity duration-500 sm:h-[320px] sm:w-[390px]"
+            style={{
+              opacity: activeTheme.isDark ? 1 : 0,
+              background:
+                'radial-gradient(circle, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.06) 46%, rgba(255,255,255,0) 74%)',
+            }}
+          />
+
           <div className="animate-cap-float relative h-[225px] w-[265px] sm:h-[268px] sm:w-[318px] md:h-[296px] md:w-[350px]">
             {HERO_THEMES.map((theme, idx) => (
               <img
                 key={theme.id}
                 src={theme.image}
-                alt={`${BRAND_NAME} ${theme.label} limited edition cap`}
+                alt={`${BRAND_NAME} ${theme.label} distressed cutting rap cap`}
                 referrerPolicy="no-referrer"
-                className="pointer-events-none absolute inset-0 h-full w-full object-contain drop-shadow-[0_26px_26px_rgba(10,10,10,0.22)] transition-opacity duration-500 ease-in-out"
+                className="pointer-events-none absolute inset-0 h-full w-full object-contain transition-opacity duration-500 ease-in-out"
                 style={{
                   opacity: idx === activeIndex ? 1 : 0,
+                  filter: theme.isDark
+                    ? 'drop-shadow(0 28px 32px rgba(0, 0, 0, 0.72))'
+                    : 'drop-shadow(0 26px 26px rgba(10, 10, 10, 0.22))',
                 }}
               />
             ))}
@@ -178,7 +197,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyThemeCap }) => {
               src="/assets/clouds-2.png"
               alt=""
               referrerPolicy="no-referrer"
-              className="animate-cloud-left h-[285px] w-full object-cover opacity-95 sm:h-[350px]"
+              className="animate-cloud-left h-[285px] w-full object-cover transition-opacity duration-500 sm:h-[350px]"
+              style={{ opacity: activeTheme.isDark ? 0.52 : 0.95 }}
             />
           </div>
 
@@ -194,7 +214,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyThemeCap }) => {
                 aria-hidden="true"
               >
                 <defs>
-                  {/* Top diamond: subtle warmer/darker apex fading down to bright ivory/white front */}
+                  {/* Top diamond: shaded apex fading toward lit front rim */}
                   <linearGradient
                     id={`cubeTop-${activeTheme.id}`}
                     x1="55%"
@@ -203,11 +223,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyThemeCap }) => {
                     y2="100%"
                   >
                     <stop offset="0%" stopColor={activeTheme.cubeTopApex} />
-                    <stop offset="55%" stopColor={activeTheme.cubeTopBase} />
-                    <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.96" />
+                    <stop offset="62%" stopColor={activeTheme.cubeTopBase} />
+                    <stop
+                      offset="100%"
+                      stopColor={activeTheme.isDark ? '#545460' : '#FFFFFF'}
+                      stopOpacity={activeTheme.isDark ? '0.94' : '0.96'}
+                    />
                   </linearGradient>
 
-                  {/* Left vertical column: bright sunlit face dissolving softly into #FCFCFC below fold */}
+                  {/* Left vertical column: sunlit face dissolving softly into #FCFCFC below fold */}
                   <linearGradient
                     id={`cubeLeft-${activeTheme.id}`}
                     x1="0%"
@@ -220,7 +244,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyThemeCap }) => {
                     <stop offset="94%" stopColor="#FCFCFC" stopOpacity="0" />
                   </linearGradient>
 
-                  {/* Right vertical column: noticeably darker shaded facet creating sharp architectural depth */}
+                  {/* Right vertical column: deeper shaded facet creating sharp architectural depth */}
                   <linearGradient
                     id={`cubeRight-${activeTheme.id}`}
                     x1="0%"
@@ -262,14 +286,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyThemeCap }) => {
                   fill={`url(#cubeTop-${activeTheme.id})`}
                 />
 
-                {/* Very subtle soft ambient shadow centered on the top diamond */}
+                {/* Soft ambient shadow centered on the top diamond */}
                 <ellipse
                   cx="300"
                   cy="144"
                   rx="112"
                   ry="36"
                   fill="#0A0A0A"
-                  fillOpacity="0.06"
+                  fillOpacity={activeTheme.isDark ? '0.32' : '0.06'}
                   filter="url(#pedestalCapGlow)"
                 />
 
@@ -310,7 +334,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyThemeCap }) => {
               src="/assets/clouds-1.png"
               alt=""
               referrerPolicy="no-referrer"
-              className="animate-cloud-right h-[280px] w-full object-cover opacity-95 sm:h-[340px]"
+              className="animate-cloud-right h-[280px] w-full object-cover transition-opacity duration-500 sm:h-[340px]"
+              style={{ opacity: activeTheme.isDark ? 0.62 : 0.95 }}
             />
           </div>
         </div>
@@ -320,7 +345,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyThemeCap }) => {
           <div
             role="group"
             aria-label="Choose cap color"
-            className="inline-flex h-[46px] items-center gap-2.5 rounded-full bg-[#7A7A7D]/45 px-3.5 backdrop-blur-md shadow-[0_8px_24px_rgba(10,10,10,0.08)]"
+            className={`inline-flex h-[46px] items-center gap-2.5 rounded-full px-3.5 backdrop-blur-md transition-colors duration-500 ${
+              activeTheme.isDark
+                ? 'border border-white/20 bg-white/15 shadow-[0_10px_28px_rgba(0,0,0,0.45)]'
+                : 'bg-[#7A7A7D]/45 shadow-[0_8px_24px_rgba(10,10,10,0.08)]'
+            }`}
           >
             {HERO_THEMES.map((theme, idx) => {
               const isActive = idx === activeIndex;
@@ -345,7 +374,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyThemeCap }) => {
           <button
             type="button"
             onClick={() => onBuyThemeCap(activeTheme.productId)}
-            className="inline-flex h-[46px] items-center gap-2 rounded-full bg-[#76767A]/65 px-5 text-[14.5px] font-semibold text-white backdrop-blur-md shadow-[0_8px_24px_rgba(10,10,10,0.09)] transition-all duration-200 hover:bg-[#5E5E62]/80 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5CFF] whitespace-nowrap shrink-0"
+            className={`inline-flex h-[46px] items-center gap-2 rounded-full px-5 text-[14.5px] font-semibold text-white backdrop-blur-md transition-all duration-200 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5CFF] whitespace-nowrap shrink-0 ${
+              activeTheme.isDark
+                ? 'border border-white/20 bg-white/18 shadow-[0_10px_28px_rgba(0,0,0,0.45)] hover:bg-white/28'
+                : 'bg-[#76767A]/65 shadow-[0_8px_24px_rgba(10,10,10,0.09)] hover:bg-[#5E5E62]/80'
+            }`}
           >
             <ShoppingBag className="h-[15.5px] w-[15.5px]" strokeWidth={2.1} />
             <span>Buy now</span>

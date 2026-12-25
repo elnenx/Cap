@@ -29,18 +29,21 @@ export const FloatingHeader: React.FC<FloatingHeaderProps> = ({
           className="inline-flex h-10 items-center gap-2 text-[#0A0A0A] transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5CFF] shrink-0"
         >
           <svg
-            width="24"
+            width="28"
             height="24"
-            viewBox="0 0 28 28"
+            viewBox="0 0 32 26"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
             aria-hidden="true"
           >
             <path
-              d="M6.5 23.5L9.4 9.2C10.1 5.8 11.9 4 14 4C16.1 4 17.9 5.8 18.6 9.2L21.5 23.5H17.6L16.3 16.5H11.7L10.4 23.5H6.5ZM12.3 13.2H15.7L14.5 7.4C14.3 6.6 13.7 6.6 13.5 7.4L12.3 13.2Z"
+              d="M2 3H15V7H6.5V11H13.5V15H6.5V19H15V23H2V3Z"
               fill="currentColor"
             />
-            <circle cx="14" cy="18.2" r="2.1" fill="currentColor" />
+            <path
+              d="M17.5 3H22.2L24.7 9.4L27.2 3H31.5L27 12.8L31.8 23H27.1L24.5 16.3L21.9 23H17.3L22.1 12.8L17.5 3Z"
+              fill="currentColor"
+            />
           </svg>
         </a>
 

@@ -14,6 +14,7 @@ export interface HeroTheme {
   label: string;
   productId: string;
   image: string;
+  isDark?: boolean;
   gradientTop: string;
   gradientMid: string;
   gradientBottom: string;
@@ -68,7 +69,7 @@ export interface FaqItem {
   answer: string;
 }
 
-export const BRAND_NAME = 'CAPITAL';
+export const BRAND_NAME = 'ELNENX';
 export const FOOTER_WORD = 'CAPS';
 export const FREE_SHIPPING_THRESHOLD_EGP = 1200;
 export const STANDARD_SHIPPING_EGP = 65;
@@ -79,33 +80,35 @@ export const HERO_THEMES: HeroTheme[] = [
     label: 'Black',
     productId: 'cap-no-time-black',
     image: '/assets/cap-black.png',
-    gradientTop: '#F4F4F5',
-    gradientMid: '#D6D6DA',
-    gradientBottom: '#B8B8BE',
-    titleColor: '#66666A',
-    badgeBg: 'rgba(235, 235, 238, 0.72)',
-    badgeBorder: 'rgba(110, 110, 118, 0.34)',
-    badgeChipBg: '#7E7E85',
-    badgeChipText: '#FFFFFF',
-    badgeText: '#49494E',
-    cubeTopApex: '#C8C8CE',
-    cubeTopBase: '#EFEFF2',
-    cubeLeftTop: '#F3F3F6',
-    cubeLeftBottom: '#C8C8CE',
-    cubeRightTop: '#A4A4AC',
-    cubeRightBottom: '#C6C6CC',
-    cubeEdge: 'rgba(255, 255, 255, 0.85)',
-    dotColor: '#2B2B2F',
+    isDark: true,
+    gradientTop: '#232329',
+    gradientMid: '#121216',
+    gradientBottom: '#070709',
+    titleColor: '#ECECF2',
+    badgeBg: 'rgba(255, 255, 255, 0.1)',
+    badgeBorder: 'rgba(255, 255, 255, 0.22)',
+    badgeChipBg: '#FFFFFF',
+    badgeChipText: '#09090B',
+    badgeText: '#F4F4F6',
+    cubeTopApex: '#1A1A20',
+    cubeTopBase: '#42424C',
+    cubeLeftTop: '#32323B',
+    cubeLeftBottom: '#15151A',
+    cubeRightTop: '#0E0E12',
+    cubeRightBottom: '#060608',
+    cubeEdge: 'rgba(255, 255, 255, 0.42)',
+    dotColor: '#060608',
   },
   {
     id: 'sky',
     label: 'Sky',
     productId: 'cap-polo-sky',
     image: '/assets/cap-sky.png',
+    isDark: false,
     gradientTop: '#FBFDFE',
     gradientMid: '#DCEFFB',
     gradientBottom: '#C0E2F8',
-    titleColor: '#74B7E6',
+    titleColor: '#6EAEE0',
     badgeBg: 'rgba(235, 246, 254, 0.78)',
     badgeBorder: 'rgba(116, 183, 230, 0.45)',
     badgeChipBg: '#84BFE9',
@@ -125,10 +128,11 @@ export const HERO_THEMES: HeroTheme[] = [
     label: 'Sand',
     productId: 'cap-nerdy-sand',
     image: '/assets/cap-sand.png',
+    isDark: false,
     gradientTop: '#FCFBF8',
     gradientMid: '#EDE1CE',
     gradientBottom: '#DECBA9',
-    titleColor: '#D8C2A2',
+    titleColor: '#CEB48E',
     badgeBg: 'rgba(244, 236, 223, 0.78)',
     badgeBorder: 'rgba(196, 174, 141, 0.5)',
     badgeChipBg: '#DECBA9',
@@ -146,6 +150,76 @@ export const HERO_THEMES: HeroTheme[] = [
 ];
 
 export const PRODUCTS: CapProduct[] = [
+  {
+    id: 'cap-no-time-black',
+    name: 'Rebel Riot Cutting',
+    subtitle: 'Distressed Rap Cap',
+    priceEgp: 360,
+    image: '/assets/cap-black.png',
+    category: 'cutting',
+    colorName: 'Obsidian Jet Black',
+    badge: 'Limited edition',
+    description:
+      'Flagship jet-black ELNENX cutting cap with raw slashed brim distress, frayed denim patch, gothic raised embroidery, and matte silver piercing rings.',
+    fit: 'Unstructured 6-panel street fit, metal buckle strap (54–62 cm)',
+    fabric: '100% Heavyweight Obsidian Cotton Twill, 320 GSM',
+  },
+  {
+    id: 'cap-limited-1938',
+    name: 'Limited Edition Cutting',
+    subtitle: 'Distressed Rap Cap',
+    priceEgp: 350,
+    image: '/assets/cap-charcoal.png',
+    category: 'originals',
+    colorName: 'Onyx Washed Denim',
+    badge: 'Limited run',
+    description:
+      'Heavy-wash onyx canvas featuring raw shredded visor cuts, triple silver brim rings, and bold cracked archival streetwear lettering.',
+    fit: 'Relaxed low-crown street fit, brushed steel slider',
+    fabric: '100% Heavyweight Stone-Washed Denim Cotton',
+  },
+  {
+    id: 'cap-polo-sky',
+    name: 'Raw Urban Sky',
+    subtitle: 'Distressed Rap Cap',
+    priceEgp: 340,
+    image: '/assets/cap-sky.png',
+    category: 'polo',
+    colorName: 'Washed Sky Cutting',
+    badge: 'Limited edition',
+    description:
+      'Sun-washed sky-blue distressed cutting cap with torn unruly visor patch, metal grommet detail, and heavy gothic embroidery.',
+    fit: 'Universal adjustable strap (54–62 cm)',
+    fabric: '100% Heavyweight Washed Egyptian Cotton',
+  },
+  {
+    id: 'cap-nerdy-sand',
+    name: 'Rebel Youth Sand',
+    subtitle: 'Distressed Rap Cap',
+    priceEgp: 340,
+    image: '/assets/cap-sand.png',
+    category: 'cotton',
+    colorName: 'Desert Sand Cutting',
+    badge: 'Limited edition',
+    description:
+      'Warm desert sand cutting cap with hand-frayed brim slashes, exposed threads, and bold matte black 3D street script across the crown.',
+    fit: 'Universal adjustable strap (54–62 cm)',
+    fabric: '100% Combed Heavy Cotton Twill',
+  },
+  {
+    id: 'cap-legends-navy',
+    name: 'Gothic Beatz Legends',
+    subtitle: 'Two-Tone Cutting Cap',
+    priceEgp: 350,
+    image: '/assets/cap-legends.png',
+    category: 'legends',
+    colorName: 'Midnight Navy / Slashed Sand',
+    badge: 'New collection',
+    description:
+      'Deep midnight navy crown with raw contrast panel stitching, bone-white gothic embroidery, and a slashed sand-beige curved visor.',
+    fit: 'Structured 6-panel street crown, hidden strapback closure',
+    fabric: '100% Heavy Twill Cotton with distressed contrast brim',
+  },
   {
     id: 'cap-sri-lanka',
     name: 'Sri Lanka',
@@ -175,34 +249,6 @@ export const PRODUCTS: CapProduct[] = [
     fabric: '100% Washed Organic Cotton, soft moisture sweatband',
   },
   {
-    id: 'cap-limited-1938',
-    name: 'Limited Edition 1938',
-    subtitle: 'Cap',
-    priceEgp: 340,
-    image: '/assets/cap-charcoal.png',
-    category: 'originals',
-    colorName: 'Charcoal Washed',
-    badge: 'Limited run',
-    description:
-      'Heavy-wash charcoal canvas with raised white archival embroidery and distressed brim detailing curated from verified retail stock.',
-    fit: 'Relaxed low-crown dad fit, brushed steel slider',
-    fabric: '100% Heavyweight Stone-Washed Cotton',
-  },
-  {
-    id: 'cap-legends-navy',
-    name: 'Legends Two-Tone',
-    subtitle: 'Cap',
-    priceEgp: 330,
-    image: '/assets/cap-legends.png',
-    category: 'legends',
-    colorName: 'Deep Navy / Sand Brim',
-    badge: 'New collection',
-    description:
-      'Signature deep navy crown paired with a warm cream contrast visor from The Legends collection—balanced structure for everyday wear.',
-    fit: 'Structured 6-panel crown, hidden strapback closure',
-    fabric: '100% Heavy Twill Cotton with contrast suede-touch brim',
-  },
-  {
     id: 'cap-boston-heritage',
     name: 'Boston Cap',
     subtitle: 'Cap',
@@ -216,48 +262,6 @@ export const PRODUCTS: CapProduct[] = [
     fabric: '100% Brushed Cotton Twill',
   },
   {
-    id: 'cap-no-time-black',
-    name: 'CAPITAL Matte Black',
-    subtitle: 'Cap',
-    priceEgp: 330,
-    image: '/assets/cap-black.png',
-    category: 'polo',
-    colorName: 'Matte Black',
-    badge: 'Limited edition',
-    description:
-      'Our flagship tonal black edition with enzyme-washed depth, subtle stitched paneling, and an all-day featherlight sweatband.',
-    fit: 'Universal adjustable strap (54–62 cm)',
-    fabric: '100% Premium Combed Cotton Twill',
-  },
-  {
-    id: 'cap-polo-sky',
-    name: 'CAPITAL Sky Cotton',
-    subtitle: 'Cap',
-    priceEgp: 320,
-    image: '/assets/cap-sky.png',
-    category: 'polo',
-    colorName: 'Washed Sky Blue',
-    badge: 'Limited edition',
-    description:
-      'Sun-washed sky blue cotton twill with soft breathable eyelets—crafted for bright Cairo days and effortless monochrome fits.',
-    fit: 'Universal adjustable strap (54–62 cm)',
-    fabric: '100% Soft-Wash Egyptian Cotton',
-  },
-  {
-    id: 'cap-nerdy-sand',
-    name: 'CAPITAL Desert Sand',
-    subtitle: 'Cap',
-    priceEgp: 320,
-    image: '/assets/cap-sand.png',
-    category: 'cotton',
-    colorName: 'Warm Sand Beige',
-    badge: 'Limited edition',
-    description:
-      'Warm desert sand colorway washed for a broken-in hand feel straight out of the box with reinforced six-row brim stitching.',
-    fit: 'Universal adjustable strap (54–62 cm)',
-    fabric: '100% Combed Egyptian Cotton Twill',
-  },
-  {
     id: 'cap-florida-burgundy',
     name: 'Florida Cotton',
     subtitle: 'Cap',
@@ -266,19 +270,19 @@ export const PRODUCTS: CapProduct[] = [
     category: 'cutting',
     colorName: 'Washed Burgundy',
     description:
-      'Rich sun-faded burgundy twill cut for relaxed coastal styling with soft inner taping and breathable crown ventilation.',
+      'Rich sun-faded burgundy twill cut for relaxed street styling with soft inner taping and breathable crown ventilation.',
     fit: 'Low-profile relaxed fit, brass slider strap',
     fabric: '100% Garment-Washed Cotton',
   },
 ];
 
 export const BEST_SELLER_IDS = [
-  'cap-sri-lanka',
-  'cap-ymr-track',
+  'cap-no-time-black',
   'cap-limited-1938',
-  'cap-boston-heritage',
   'cap-legends-navy',
-  'cap-florida-burgundy',
+  'cap-nerdy-sand',
+  'cap-polo-sky',
+  'cap-sri-lanka',
 ];
 
 export const LIFESTYLE_TILES: LifestyleTile[] = [
@@ -287,41 +291,41 @@ export const LIFESTYLE_TILES: LifestyleTile[] = [
     title: 'COTTON',
     category: 'cotton',
     image: '/assets/tile-cotton.jpg',
-    alt: 'Editorial lookbook featuring CAPITAL Cotton cap outdoors in natural sunlight',
+    alt: 'Editorial lookbook featuring ELNENX Cotton cap outdoors in natural sunlight',
   },
   {
     id: 'tile-polo',
     title: 'POLO',
     category: 'polo',
     image: '/assets/tile-polo.jpg',
-    alt: 'Editorial duo wearing matte black CAPITAL Polo caps and heavyweight hoodies',
+    alt: 'Editorial duo wearing jet black ELNENX streetwear caps and heavyweight hoodies',
   },
   {
     id: 'tile-stock',
     title: 'STOCK',
     category: 'stock',
     image: '/assets/tile-stock.jpg',
-    alt: 'Curated CAPITAL Stock editions styled on indigo denim and neutral stone',
+    alt: 'Curated ELNENX Stock editions styled on indigo denim and neutral stone',
   },
   {
     id: 'tile-cutting',
     title: 'CUTTING',
     category: 'cutting',
     image: '/assets/tile-cutting.jpg',
-    alt: 'Overhead flatlay of CAPITAL Cutting series caps arranged in studio light',
+    alt: 'Overhead flatlay of ELNENX Cutting series distressed rap caps in studio light',
   },
 ];
 
 export const APPROACH_FEATURES: FeatureItem[] = [
   {
     id: 'feat-cotton',
-    title: 'Premium Cotton',
-    description: 'Carefully selected materials',
+    title: 'Heavyweight Cotton',
+    description: 'Raw distressed & washed materials',
     icon: 'cotton',
   },
   {
     id: 'feat-style',
-    title: 'Unique Style',
+    title: 'Streetwear Cutting',
     description: 'Stand out from the crowd',
     icon: 'style',
   },
@@ -334,7 +338,7 @@ export const APPROACH_FEATURES: FeatureItem[] = [
   {
     id: 'feat-one-of-one',
     title: 'One of One',
-    description: 'No one else has your cap',
+    description: 'Hand-finished distressing on every drop',
     icon: 'unique',
   },
 ];
@@ -350,13 +354,13 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'faq-size',
     question: 'How do I choose the right cap?',
     answer:
-      'Choose unstructured cotton dad caps for a relaxed, low-profile drape, or our structured Legends silhouette for a crisper front crown. Every product page notes the crown height and fabric weight.',
+      'Choose unstructured cutting rap caps for a relaxed, frayed street silhouette, or our structured Legends series for a crisper front crown. Every product page notes the crown height and fabric weight.',
   },
   {
     id: 'faq-adjustable',
     question: 'Are the caps adjustable?',
     answer:
-      'Yes. All CAPITAL caps feature an adjustable strapback with a brushed metal or brass clasp that comfortably fits head circumferences from 54 cm to 62 cm.',
+      'Yes. All ELNENX caps feature an adjustable strapback with a brushed metal or brass clasp that comfortably fits head circumferences from 54 cm to 62 cm.',
   },
   {
     id: 'faq-returns',

@@ -198,7 +198,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
       return;
     }
     setErrors({});
-    const code = `CAP-${Math.floor(1000 + Math.random() * 9000)}`;
+    const code = `ELN-${Math.floor(1000 + Math.random() * 9000)}`;
     setOrderRef(code);
     onClearCart();
     setStep('confirmed');
@@ -617,7 +617,7 @@ export const CatalogSheet: React.FC<CatalogSheetProps> = ({
           className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6"
           role="dialog"
           aria-modal="true"
-          aria-label={selectedProduct ? selectedProduct.name : 'CAPITAL Catalog'}
+          aria-label={selectedProduct ? selectedProduct.name : 'ELNENX Catalog'}
         >
           <motion.div
             initial={{ opacity: 0 }}
@@ -647,7 +647,7 @@ export const CatalogSheet: React.FC<CatalogSheetProps> = ({
                   </button>
                 )}
                 <h2 className="text-[18px] font-bold tracking-[-0.02em] text-[#0A0A0A]">
-                  {selectedProduct ? selectedProduct.name : 'CAPITAL Collection'}
+                  {selectedProduct ? selectedProduct.name : 'ELNENX Collection'}
                 </h2>
               </div>
               <button
@@ -797,7 +797,7 @@ const INFO_CONTENT: Record<
     subtitle: 'Fast, secure nationwide dispatch via QP Express',
     body: [
       'Cairo & Giza orders arrive within 24–48 hours; all other Egyptian governorates deliver within 2–4 business days.',
-      'Every CAPITAL cap ships inside a custom-sized rigid corrugated box so the crown and curved brim hold their exact silhouette in transit.',
+      'Every ELNENX cap ships inside a custom-sized rigid corrugated box so the crown and distressed brim hold their exact silhouette in transit.',
       'Standard flat-rate delivery is LE 65.00, and orders over LE 1,200.00 automatically qualify for free tracked shipping with live SMS & WhatsApp updates.',
     ],
   },
@@ -810,19 +810,19 @@ const INFO_CONTENT: Record<
     ],
   },
   contact: {
-    title: 'Contact CAPITAL',
+    title: 'Contact ELNENX',
     subtitle: 'Cairo Studio & Customer Care',
     body: [
       'WhatsApp & Order Care: +20 100 248 9012 (Daily, 10 AM – 10 PM EET)',
-      'Instagram & TikTok: @capitalcaps.eg',
-      'Email: care@capitalcaps.eg',
+      'Instagram & TikTok: @elnenx.eg',
+      'Email: care@elnenx.eg',
     ],
   },
   terms: {
     title: 'Terms & Conditions',
-    subtitle: 'CAPITAL Egypt Storefront',
+    subtitle: 'ELNENX Egypt Storefront',
     body: [
-      'All prices are listed in Egyptian Pounds (EGP) inclusive of VAT. Limited edition drops are fulfilled in order of checkout confirmation while stock lasts.',
+      'All prices are listed in Egyptian Pounds (EGP) inclusive of VAT. Limited edition cutting drops are fulfilled in order of checkout confirmation while stock lasts.',
       'Customers are welcome to inspect their rigid shipping box upon Cash on Delivery arrival.',
     ],
   },

@@ -50,7 +50,7 @@ test('cart operations add, increment, decrement, and remove items accurately', (
 });
 
 test('calculateCartSummary applies standard shipping below 1200 EGP and free shipping at or above 1200 EGP', () => {
-  const cap310 = PRODUCTS[0]; // 310 EGP
+  const cap310 = PRODUCTS.find((p) => p.priceEgp === 310) ?? PRODUCTS[0];
 
   const emptySummary = calculateCartSummary([]);
   assert.equal(emptySummary.itemCount, 0);

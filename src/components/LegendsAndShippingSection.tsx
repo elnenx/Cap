@@ -384,7 +384,7 @@ export const LegendsAndShippingSection: React.FC<
             <img
               ref={tuktukRef}
               src="/assets/tuktuk.png"
-              alt="CAPITAL delivery tuk-tuk carrying branded shipping boxes across Egypt"
+              alt="ELNENX delivery tuk-tuk carrying branded shipping boxes across Egypt"
               referrerPolicy="no-referrer"
               className="pointer-events-none relative z-20 w-[345px] max-w-none object-contain drop-shadow-[0_24px_26px_rgba(10,10,10,0.16)] sm:w-[480px] md:w-[570px] will-change-transform"
             />
