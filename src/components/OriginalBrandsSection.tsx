@@ -58,7 +58,6 @@ export const OriginalBrandsSection: React.FC<OriginalBrandsSectionProps> = ({
           background: 'linear-gradient(180deg, #0033FF 0%, #1673FF 100%)',
         }}
       >
-        {/* Soft ambient light blobs */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 left-1/4 h-[340px] w-[340px] rounded-full bg-[#6BB6FF]/35 blur-[90px]"
@@ -69,11 +68,11 @@ export const OriginalBrandsSection: React.FC<OriginalBrandsSectionProps> = ({
         />
 
         <div className="relative z-10 mx-auto max-w-[960px]">
-          <p className="text-[16px] font-medium tracking-[-0.01em] text-white/95 sm:text-[18px]">
-            Original
+          <p className="text-[17px] font-semibold text-white/95 sm:text-[19px]">
+            أصلية 100%
           </p>
-          <h2 className="font-display mt-0.5 text-[18.5vw] leading-[0.88] tracking-[-0.02em] text-white sm:text-[120px] md:text-[152px]">
-            Brands
+          <h2 className="font-display mt-1 text-[22vw] leading-[0.92] text-white sm:text-[128px] md:text-[158px]">
+            براندات
           </h2>
         </div>
       </div>
@@ -83,13 +82,13 @@ export const OriginalBrandsSection: React.FC<OriginalBrandsSectionProps> = ({
         <button
           type="button"
           onClick={() => onSelectProduct(originalCap)}
-          aria-label={`Inspect ${originalCap.name}`}
+          aria-label={`عرض تفاصيل ${originalCap.name}`}
           className="group relative flex w-full flex-col items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A5CFF]"
         >
           <img
             ref={capRef}
             src="/assets/cap-charcoal.png"
-            alt="Charcoal washed Limited Edition 1938 vintage baseball cap"
+            alt="كاب فحمي إصدار محدود 1938 بتطريز أبيض"
             referrerPolicy="no-referrer"
             className="h-auto w-[280px] object-contain drop-shadow-[0_28px_32px_rgba(10,10,10,0.26)] transition-transform duration-300 group-hover:scale-[1.03] sm:w-[350px] md:w-[390px] will-change-transform"
           />
@@ -98,12 +97,12 @@ export const OriginalBrandsSection: React.FC<OriginalBrandsSectionProps> = ({
 
       {/* Below on white: Trusted Originals */}
       <div className="mx-auto max-w-[680px] px-6 pb-20 pt-6 text-center sm:pb-28 sm:pt-10">
-        <h3 className="text-[32px] font-bold leading-[1.1] tracking-[-0.035em] text-[#0A0A0A] sm:text-[42px]">
-          Trusted Originals
+        <h3 className="text-[32px] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#0A0A0A] sm:text-[42px]">
+          أصالة مضمونة
         </h3>
-        <p className="mx-auto mt-3 max-w-[360px] text-[15px] leading-[1.6] text-[#6B6B6B] sm:max-w-[460px] sm:text-[16px]">
-          Authentic caps curated from leading brands and verified retail
-          partners.
+        <p className="mx-auto mt-3 max-w-[360px] text-[15.5px] leading-[1.7] text-[#6B6B6B] sm:max-w-[460px] sm:text-[16.5px]">
+          كابات أصلية مختارة بعناية من أشهر العلامات التجارية وشركاء بيع
+          معتمدين.
         </p>
       </div>
     </section>

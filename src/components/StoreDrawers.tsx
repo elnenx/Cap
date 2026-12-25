@@ -47,14 +47,14 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
   onOpenInfo,
 }) => {
   const navLinks = [
-    { label: 'Home', action: () => onNavigate('hero') },
-    { label: 'For the Legends', action: () => onNavigate('legends') },
-    { label: 'Egypt Wide Shipping', action: () => onNavigate('shipping') },
-    { label: 'Original Brands', action: () => onNavigate('originals') },
-    { label: 'Best Sellers', action: () => onNavigate('bestsellers') },
-    { label: 'Collections', action: () => onNavigate('collections') },
-    { label: 'Our Approach', action: () => onNavigate('approach') },
-    { label: 'FAQ', action: () => onNavigate('faq') },
+    { label: 'الرئيسية', action: () => onNavigate('hero') },
+    { label: 'للأساطير فقط', action: () => onNavigate('legends') },
+    { label: 'شحن لكل محافظات مصر', action: () => onNavigate('shipping') },
+    { label: 'براندات أصلية', action: () => onNavigate('originals') },
+    { label: 'الأكثر مبيعاً', action: () => onNavigate('bestsellers') },
+    { label: 'التشكيلات', action: () => onNavigate('collections') },
+    { label: 'أسلوبنا', action: () => onNavigate('approach') },
+    { label: 'الأسئلة الشائعة', action: () => onNavigate('faq') },
   ];
 
   return (
@@ -64,7 +64,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
           className="fixed inset-0 z-50 flex justify-end"
           role="dialog"
           aria-modal="true"
-          aria-label="Site navigation menu"
+          aria-label="قائمة التنقل"
         >
           <motion.div
             initial={{ opacity: 0 }}
@@ -74,21 +74,21 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
             className="absolute inset-0 bg-black/30 backdrop-blur-[2px]"
           />
           <motion.div
-            initial={{ x: '100%' }}
+            initial={{ x: '-100%' }}
             animate={{ x: 0 }}
-            exit={{ x: '100%' }}
+            exit={{ x: '-100%' }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-10 flex h-full w-full max-w-[360px] flex-col justify-between bg-[#FCFCFC] p-6 shadow-2xl"
           >
             <div>
               <div className="flex items-center justify-between border-b border-black/[0.06] pb-4">
-                <span className="text-[16px] font-extrabold tracking-[0.02em] text-[#0A0A0A]">
+                <span className="font-display text-[22px] text-[#0A0A0A]">
                   {BRAND_NAME}
                 </span>
                 <button
                   type="button"
                   onClick={onClose}
-                  aria-label="Close navigation menu"
+                  aria-label="إغلاق القائمة"
                   className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F3F3F5] text-[#0A0A0A] hover:bg-[#E6E6EA]"
                 >
                   <X className="h-5 w-5" />
@@ -104,7 +104,7 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                       onClose();
                       item.action();
                     }}
-                    className="rounded-xl px-3 py-3 text-left text-[18px] font-semibold tracking-[-0.02em] text-[#0A0A0A] transition-colors hover:bg-[#F3F3F5]"
+                    className="rounded-xl px-3 py-3 text-right text-[17.5px] font-bold text-[#0A0A0A] transition-colors hover:bg-[#F3F3F5]"
                   >
                     {item.label}
                   </button>
@@ -119,9 +119,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                   onClose();
                   onOpenCatalog('all');
                 }}
-                className="inline-flex h-12 w-full items-center justify-center rounded-full bg-[#0A5CFF] px-6 text-[15px] font-semibold text-white transition-colors hover:bg-[#004CE6]"
+                className="inline-flex h-12 w-full items-center justify-center rounded-full bg-[#0A5CFF] px-6 text-[15px] font-bold text-white transition-colors hover:bg-[#004CE6]"
               >
-                Browse All Caps
+                تصفح كل الكابات
               </button>
               <button
                 type="button"
@@ -129,9 +129,9 @@ export const MenuDrawer: React.FC<MenuDrawerProps> = ({
                   onClose();
                   onOpenInfo('shipping');
                 }}
-                className="inline-flex h-11 w-full items-center justify-center rounded-full bg-[#EEEEEE] px-6 text-[14px] font-semibold text-[#0A0A0A] transition-colors hover:bg-[#E2E2E4]"
+                className="inline-flex h-11 w-full items-center justify-center rounded-full bg-[#EEEEEE] px-6 text-[14px] font-bold text-[#0A0A0A] transition-colors hover:bg-[#E2E2E4]"
               >
-                Egypt-Wide Delivery Info
+                تفاصيل الشحن لمحافظات مصر
               </button>
             </div>
           </motion.div>
@@ -169,7 +169,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
   const [form, setForm] = useState<CheckoutFormInput>({
     fullName: '',
     phone: '',
-    governorate: 'Cairo',
+    governorate: 'القاهرة',
     address: '',
     paymentMethod: 'cod',
   });
@@ -211,7 +211,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           className="fixed inset-0 z-50 flex justify-end"
           role="dialog"
           aria-modal="true"
-          aria-label="Shopping bag"
+          aria-label="سلة التسوق"
         >
           <motion.div
             initial={{ opacity: 0 }}
@@ -222,9 +222,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
           />
 
           <motion.div
-            initial={{ x: '100%' }}
+            initial={{ x: '-100%' }}
             animate={{ x: 0 }}
-            exit={{ x: '100%' }}
+            exit={{ x: '-100%' }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             className="relative z-10 flex h-full w-full max-w-[420px] flex-col bg-[#FCFCFC] shadow-2xl"
           >
@@ -232,18 +232,18 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             <div className="flex items-center justify-between border-b border-black/[0.06] px-6 py-4">
               <div className="flex items-center gap-2">
                 <ShoppingBag className="h-5 w-5 text-[#0A0A0A]" />
-                <h2 className="text-[17px] font-bold tracking-[-0.02em] text-[#0A0A0A]">
+                <h2 className="text-[17.5px] font-bold text-[#0A0A0A]">
                   {step === 'bag'
-                    ? `Your Bag (${summary.itemCount})`
+                    ? `سلة التسوق (${summary.itemCount})`
                     : step === 'checkout'
-                    ? 'Egypt Express Checkout'
-                    : 'Order Confirmed'}
+                    ? 'إتمام الطلب'
+                    : 'تم تأكيد الطلب'}
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={handleClose}
-                aria-label="Close shopping bag"
+                aria-label="إغلاق سلة التسوق"
                 className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#F3F3F5] text-[#0A0A0A] hover:bg-[#E6E6EA]"
               >
                 <X className="h-4 w-4" />
@@ -253,12 +253,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             {/* Free shipping progress banner */}
             {step === 'bag' && items.length > 0 && (
               <div className="border-b border-black/[0.06] bg-[#F7F7F7] px-6 py-3">
-                <div className="flex items-center justify-between text-[12.5px] font-medium text-[#0A0A0A]">
+                <div className="flex items-center justify-between text-[13px] font-semibold text-[#0A0A0A]">
                   <span className="inline-flex items-center gap-1.5">
                     <Truck className="h-4 w-4 text-[#0A5CFF]" />
                     {summary.qualifiesForFreeShipping
-                      ? 'You unlocked Free QP Express shipping!'
-                      : `Add ${formatEGP(summary.amountToFreeShippingEgp)} more for free shipping`}
+                      ? 'حصلت على شحن مجاني مع QP Express!'
+                      : `أضف ${formatEGP(summary.amountToFreeShippingEgp)} للحصول على شحن مجاني`}
                   </span>
                 </div>
                 <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-black/[0.08]">
@@ -275,11 +275,11 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               {step === 'confirmed' ? (
                 <div className="flex flex-col items-center py-10 text-center">
                   <CheckCircle2 className="h-14 w-14 text-[#0A5CFF]" strokeWidth={1.7} />
-                  <h3 className="mt-4 text-[24px] font-bold tracking-[-0.03em] text-[#0A0A0A]">
-                    Order {orderRef} Confirmed
+                  <h3 className="mt-4 text-[24px] font-extrabold text-[#0A0A0A]">
+                    تم تأكيد طلبك {orderRef}
                   </h3>
-                  <p className="mt-2 max-w-[300px] text-[14.5px] leading-relaxed text-[#6B6B6B]">
-                    Thank you, {form.fullName}. Your CAPITAL caps are being packed in rigid boxes for QP Express delivery to {form.governorate}.
+                  <p className="mt-2 max-w-[310px] text-[15px] leading-relaxed text-[#6B6B6B]">
+                    شكراً لك يا {form.fullName}. جاري تجهيز كاباتك في كرتونة محكمة للشحن السريع مع QP Express إلى {form.governorate}.
                   </p>
                   <button
                     type="button"
@@ -287,9 +287,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       setStep('bag');
                       onClose();
                     }}
-                    className="mt-7 inline-flex h-12 items-center justify-center rounded-full bg-[#0A0A0A] px-7 text-[14.5px] font-semibold text-white hover:bg-black/85"
+                    className="mt-7 inline-flex h-12 items-center justify-center rounded-full bg-[#0A0A0A] px-7 text-[14.5px] font-bold text-white hover:bg-black/85"
                   >
-                    Continue Shopping
+                    متابعة التسوق
                   </button>
                 </div>
               ) : step === 'checkout' ? (
@@ -302,9 +302,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   <div>
                     <label
                       htmlFor="checkout-name"
-                      className="block text-[13px] font-semibold text-[#0A0A0A]"
+                      className="block text-[13.5px] font-bold text-[#0A0A0A]"
                     >
-                      Full Name
+                      الاسم بالكامل
                     </label>
                     <input
                       id="checkout-name"
@@ -313,42 +313,43 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       onChange={(e) =>
                         setForm((prev) => ({ ...prev, fullName: e.target.value }))
                       }
-                      placeholder="e.g. Karim Mansour"
-                      className="mt-1.5 h-11 w-full rounded-xl border border-black/10 bg-white px-3.5 text-[14px] text-[#0A0A0A] focus:border-[#0A5CFF] focus:outline-none"
+                      placeholder="مثال: كريم منصور"
+                      className="mt-1.5 h-11 w-full rounded-xl border border-black/10 bg-white px-3.5 text-[14.5px] text-[#0A0A0A] focus:border-[#0A5CFF] focus:outline-none"
                     />
                     {errors.fullName && (
-                      <p className="mt-1 text-[12px] text-red-600">{errors.fullName}</p>
+                      <p className="mt-1 text-[12.5px] text-red-600">{errors.fullName}</p>
                     )}
                   </div>
 
                   <div>
                     <label
                       htmlFor="checkout-phone"
-                      className="block text-[13px] font-semibold text-[#0A0A0A]"
+                      className="block text-[13.5px] font-bold text-[#0A0A0A]"
                     >
-                      Egyptian Mobile Number
+                      رقم الموبايل المصري
                     </label>
                     <input
                       id="checkout-phone"
                       type="tel"
+                      dir="ltr"
                       value={form.phone}
                       onChange={(e) =>
                         setForm((prev) => ({ ...prev, phone: e.target.value }))
                       }
                       placeholder="01012345678"
-                      className="mt-1.5 h-11 w-full rounded-xl border border-black/10 bg-white px-3.5 text-[14px] text-[#0A0A0A] focus:border-[#0A5CFF] focus:outline-none"
+                      className="mt-1.5 h-11 w-full rounded-xl border border-black/10 bg-white px-3.5 text-right text-[14.5px] text-[#0A0A0A] focus:border-[#0A5CFF] focus:outline-none"
                     />
                     {errors.phone && (
-                      <p className="mt-1 text-[12px] text-red-600">{errors.phone}</p>
+                      <p className="mt-1 text-[12.5px] text-red-600">{errors.phone}</p>
                     )}
                   </div>
 
                   <div>
                     <label
                       htmlFor="checkout-gov"
-                      className="block text-[13px] font-semibold text-[#0A0A0A]"
+                      className="block text-[13.5px] font-bold text-[#0A0A0A]"
                     >
-                      Governorate
+                      المحافظة
                     </label>
                     <select
                       id="checkout-gov"
@@ -359,7 +360,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                           governorate: e.target.value,
                         }))
                       }
-                      className="mt-1.5 h-11 w-full rounded-xl border border-black/10 bg-white px-3.5 text-[14px] text-[#0A0A0A] focus:border-[#0A5CFF] focus:outline-none"
+                      className="mt-1.5 h-11 w-full rounded-xl border border-black/10 bg-white px-3.5 text-[14.5px] text-[#0A0A0A] focus:border-[#0A5CFF] focus:outline-none"
                     >
                       {EGYPT_GOVERNORATES.map((gov) => (
                         <option key={gov} value={gov}>
@@ -372,9 +373,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   <div>
                     <label
                       htmlFor="checkout-address"
-                      className="block text-[13px] font-semibold text-[#0A0A0A]"
+                      className="block text-[13.5px] font-bold text-[#0A0A0A]"
                     >
-                      Delivery Address
+                      عنوان التوصيل بالتفصيل
                     </label>
                     <textarea
                       id="checkout-address"
@@ -383,23 +384,23 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       onChange={(e) =>
                         setForm((prev) => ({ ...prev, address: e.target.value }))
                       }
-                      placeholder="Street, building, floor, apartment"
-                      className="mt-1.5 w-full rounded-xl border border-black/10 bg-white p-3.5 text-[14px] text-[#0A0A0A] focus:border-[#0A5CFF] focus:outline-none"
+                      placeholder="الشارع، رقم العمارة، الدور، الشقة"
+                      className="mt-1.5 w-full rounded-xl border border-black/10 bg-white p-3.5 text-[14.5px] text-[#0A0A0A] focus:border-[#0A5CFF] focus:outline-none"
                     />
                     {errors.address && (
-                      <p className="mt-1 text-[12px] text-red-600">{errors.address}</p>
+                      <p className="mt-1 text-[12.5px] text-red-600">{errors.address}</p>
                     )}
                   </div>
 
                   <div>
-                    <span className="block text-[13px] font-semibold text-[#0A0A0A]">
-                      Payment Method
+                    <span className="block text-[13.5px] font-bold text-[#0A0A0A]">
+                      طريقة الدفع
                     </span>
                     <div className="mt-1.5 grid grid-cols-3 gap-2">
                       {[
-                        { id: 'cod', label: 'Cash (COD)' },
-                        { id: 'card', label: 'Card' },
-                        { id: 'instapay', label: 'InstaPay' },
+                        { id: 'cod', label: 'عند الاستلام' },
+                        { id: 'card', label: 'بطاقة بنكية' },
+                        { id: 'instapay', label: 'إنستاباي' },
                       ].map((opt) => (
                         <button
                           key={opt.id}
@@ -410,7 +411,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                               paymentMethod: opt.id as CheckoutFormInput['paymentMethod'],
                             }))
                           }
-                          className={`h-10 rounded-xl border text-[13px] font-semibold transition-colors ${
+                          className={`h-10 rounded-xl border text-[13px] font-bold transition-colors ${
                             form.paymentMethod === opt.id
                               ? 'border-[#0A5CFF] bg-[#0A5CFF]/10 text-[#0A5CFF]'
                               : 'border-black/10 bg-white text-[#6B6B6B]'
@@ -428,10 +429,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     <ShoppingBag className="h-7 w-7 text-[#6B6B6B]" />
                   </div>
                   <h3 className="mt-4 text-[18px] font-bold text-[#0A0A0A]">
-                    Your bag is empty
+                    سلة التسوق فارغة
                   </h3>
-                  <p className="mt-1.5 max-w-[260px] text-[14px] text-[#6B6B6B]">
-                    Explore our limited edition caps crafted for everyday comfort.
+                  <p className="mt-1.5 max-w-[260px] text-[14.5px] text-[#6B6B6B]">
+                    اكتشف تشكيلتنا من الكابات محدودة الإصدار المصممة لراحة كل يوم.
                   </p>
                   <button
                     type="button"
@@ -439,9 +440,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                       onClose();
                       onBrowseCatalog();
                     }}
-                    className="mt-6 inline-flex h-11 items-center justify-center rounded-full bg-[#0A5CFF] px-6 text-[14px] font-semibold text-white hover:bg-[#004CE6]"
+                    className="mt-6 inline-flex h-11 items-center justify-center rounded-full bg-[#0A5CFF] px-6 text-[14px] font-bold text-white hover:bg-[#004CE6]"
                   >
-                    Shop Best Sellers
+                    تسوّق الأكثر مبيعاً
                   </button>
                 </div>
               ) : (
@@ -460,13 +461,13 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                         />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <h4 className="truncate text-[15px] font-semibold text-[#0A0A0A]">
+                        <h4 className="truncate text-[15.5px] font-bold text-[#0A0A0A]">
                           {product.name}
                         </h4>
-                        <p className="text-[12.5px] text-[#6B6B6B]">
+                        <p className="text-[13px] text-[#6B6B6B]">
                           {product.colorName}
                         </p>
-                        <p className="tabular-nums mt-1 text-[14px] font-semibold text-[#0A0A0A]">
+                        <p className="tabular-nums mt-1 text-[14.5px] font-bold text-[#0A0A0A]">
                           {formatEGP(product.priceEgp * quantity)}
                         </p>
 
@@ -474,18 +475,18 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                           <div className="inline-flex items-center gap-2 rounded-full bg-white px-2 py-1 shadow-xs">
                             <button
                               type="button"
-                              aria-label={`Decrease quantity of ${product.name}`}
+                              aria-label={`تقليل كمية ${product.name}`}
                               onClick={() => onUpdateQty(product.id, -1)}
                               className="inline-flex h-6 w-6 items-center justify-center rounded-full text-[#0A0A0A] hover:bg-[#F2F2F4]"
                             >
                               <Minus className="h-3.5 w-3.5" />
                             </button>
-                            <span className="tabular-nums min-w-[18px] text-center text-[13px] font-semibold">
+                            <span className="tabular-nums min-w-[18px] text-center text-[13.5px] font-bold">
                               {quantity}
                             </span>
                             <button
                               type="button"
-                              aria-label={`Increase quantity of ${product.name}`}
+                              aria-label={`زيادة كمية ${product.name}`}
                               onClick={() => onUpdateQty(product.id, 1)}
                               className="inline-flex h-6 w-6 items-center justify-center rounded-full text-[#0A0A0A] hover:bg-[#F2F2F4]"
                             >
@@ -495,7 +496,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
                           <button
                             type="button"
-                            aria-label={`Remove ${product.name} from bag`}
+                            aria-label={`حذف ${product.name} من السلة`}
                             onClick={() => onRemoveItem(product.id)}
                             className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#6B6B6B] hover:bg-black/[0.05] hover:text-red-600"
                           >
@@ -512,23 +513,23 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             {/* Footer Totals & CTA */}
             {step !== 'confirmed' && items.length > 0 && (
               <div className="border-t border-black/[0.06] bg-white px-6 py-5">
-                <div className="space-y-1.5 text-[14px]">
+                <div className="space-y-1.5 text-[14.5px]">
                   <div className="flex justify-between text-[#6B6B6B]">
-                    <span>Subtotal</span>
-                    <span className="tabular-nums font-medium text-[#0A0A0A]">
+                    <span>المجموع الفرعي</span>
+                    <span className="tabular-nums font-semibold text-[#0A0A0A]">
                       {formatEGP(summary.subtotalEgp)}
                     </span>
                   </div>
                   <div className="flex justify-between text-[#6B6B6B]">
-                    <span>QP Express Shipping</span>
-                    <span className="tabular-nums font-medium text-[#0A0A0A]">
+                    <span>شحن QP Express</span>
+                    <span className="tabular-nums font-semibold text-[#0A0A0A]">
                       {summary.shippingEgp === 0
-                        ? 'Free'
+                        ? 'مجاني'
                         : formatEGP(summary.shippingEgp)}
                     </span>
                   </div>
-                  <div className="flex justify-between pt-2 text-[16px] font-bold text-[#0A0A0A]">
-                    <span>Total</span>
+                  <div className="flex justify-between pt-2 text-[16.5px] font-extrabold text-[#0A0A0A]">
+                    <span>الإجمالي</span>
                     <span className="tabular-nums">
                       {formatEGP(summary.totalEgp)}
                     </span>
@@ -539,25 +540,25 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   <button
                     type="button"
                     onClick={() => setStep('checkout')}
-                    className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-full bg-[#0A5CFF] px-6 text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(10,92,255,0.24)] transition-colors hover:bg-[#004CE6]"
+                    className="mt-4 inline-flex h-12 w-full items-center justify-center rounded-full bg-[#0A5CFF] px-6 text-[15px] font-bold text-white shadow-[0_8px_20px_rgba(10,92,255,0.24)] transition-colors hover:bg-[#004CE6]"
                   >
-                    Proceed to Checkout
+                    إتمام الطلب
                   </button>
                 ) : (
                   <div className="mt-4 flex gap-2.5">
                     <button
                       type="button"
                       onClick={() => setStep('bag')}
-                      className="inline-flex h-12 items-center justify-center rounded-full bg-[#EEEEEE] px-5 text-[14px] font-semibold text-[#0A0A0A] hover:bg-[#E2E2E4]"
+                      className="inline-flex h-12 items-center justify-center rounded-full bg-[#EEEEEE] px-5 text-[14px] font-bold text-[#0A0A0A] hover:bg-[#E2E2E4]"
                     >
-                      Back
+                      رجوع
                     </button>
                     <button
                       type="submit"
                       form="capital-checkout-form"
-                      className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-[#0A5CFF] px-6 text-[15px] font-semibold text-white transition-colors hover:bg-[#004CE6]"
+                      className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-[#0A5CFF] px-6 text-[15px] font-bold text-white transition-colors hover:bg-[#004CE6]"
                     >
-                      Place Order · {formatEGP(summary.totalEgp)}
+                      تأكيد الطلب · {formatEGP(summary.totalEgp)}
                     </button>
                   </div>
                 )}
@@ -584,13 +585,13 @@ interface CatalogSheetProps {
 }
 
 const CATEGORIES: { id: ProductCategory; label: string }[] = [
-  { id: 'all', label: 'All Caps' },
-  { id: 'legends', label: 'Legends' },
-  { id: 'originals', label: 'Originals' },
-  { id: 'cotton', label: 'Cotton' },
-  { id: 'polo', label: 'Polo' },
-  { id: 'stock', label: 'Stock' },
-  { id: 'cutting', label: 'Cutting' },
+  { id: 'all', label: 'الكل' },
+  { id: 'legends', label: 'الأساطير' },
+  { id: 'originals', label: 'الأصلي' },
+  { id: 'cotton', label: 'قطن' },
+  { id: 'polo', label: 'بولو' },
+  { id: 'stock', label: 'ستوك' },
+  { id: 'cutting', label: 'قصّات' },
 ];
 
 export const CatalogSheet: React.FC<CatalogSheetProps> = ({
@@ -616,7 +617,7 @@ export const CatalogSheet: React.FC<CatalogSheetProps> = ({
           className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-6"
           role="dialog"
           aria-modal="true"
-          aria-label={selectedProduct ? selectedProduct.name : 'CAPITAL Catalog'}
+          aria-label={selectedProduct ? selectedProduct.name : 'تشكيلة كابيتال'}
         >
           <motion.div
             initial={{ opacity: 0 }}
@@ -640,19 +641,19 @@ export const CatalogSheet: React.FC<CatalogSheetProps> = ({
                   <button
                     type="button"
                     onClick={() => onSelectProduct(null)}
-                    className="rounded-full bg-[#EEEEEE] px-3.5 py-1.5 text-[12.5px] font-semibold text-[#0A0A0A] hover:bg-[#E2E2E4]"
+                    className="rounded-full bg-[#EEEEEE] px-3.5 py-1.5 text-[13px] font-bold text-[#0A0A0A] hover:bg-[#E2E2E4]"
                   >
-                    All Caps
+                    كل الكابات
                   </button>
                 )}
-                <h2 className="text-[18px] font-bold tracking-[-0.025em] text-[#0A0A0A]">
-                  {selectedProduct ? selectedProduct.name : 'CAPITAL Collection'}
+                <h2 className="text-[18px] font-extrabold text-[#0A0A0A]">
+                  {selectedProduct ? selectedProduct.name : 'تشكيلة كابيتال'}
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close catalog"
+                aria-label="إغلاق الكتالوج"
                 className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#F3F3F5] text-[#0A0A0A] hover:bg-[#E6E6EA]"
               >
                 <X className="h-4 w-4" />
@@ -670,26 +671,26 @@ export const CatalogSheet: React.FC<CatalogSheetProps> = ({
                   />
                 </div>
                 <div className="flex flex-col items-start">
-                  <span className="text-[12.5px] font-semibold uppercase tracking-[0.06em] text-[#6B6B6B]">
+                  <span className="text-[13px] font-bold text-[#6B6B6B]">
                     {selectedProduct.colorName}
                   </span>
-                  <h3 className="mt-1 text-[28px] font-bold tracking-[-0.03em] text-[#0A0A0A]">
+                  <h3 className="mt-1 text-[28px] font-extrabold text-[#0A0A0A]">
                     {selectedProduct.name}
                   </h3>
-                  <p className="tabular-nums mt-2 text-[20px] font-bold text-[#0A0A0A]">
+                  <p className="tabular-nums mt-2 text-[21px] font-extrabold text-[#0A0A0A]">
                     {formatEGP(selectedProduct.priceEgp)}
                   </p>
-                  <p className="mt-4 text-[14.5px] leading-[1.6] text-[#6B6B6B]">
+                  <p className="mt-4 text-[15px] leading-[1.7] text-[#6B6B6B]">
                     {selectedProduct.description}
                   </p>
 
-                  <div className="mt-5 w-full space-y-2 border-t border-black/[0.06] pt-4 text-[13.5px]">
+                  <div className="mt-5 w-full space-y-2 border-t border-black/[0.06] pt-4 text-[14px]">
                     <p className="text-[#6B6B6B]">
-                      <strong className="font-semibold text-[#0A0A0A]">Fit:</strong>{' '}
+                      <strong className="font-bold text-[#0A0A0A]">المقاس:</strong>{' '}
                       {selectedProduct.fit}
                     </p>
                     <p className="text-[#6B6B6B]">
-                      <strong className="font-semibold text-[#0A0A0A]">Fabric:</strong>{' '}
+                      <strong className="font-bold text-[#0A0A0A]">الخامة:</strong>{' '}
                       {selectedProduct.fabric}
                     </p>
                   </div>
@@ -700,10 +701,10 @@ export const CatalogSheet: React.FC<CatalogSheetProps> = ({
                       onAddToBag(selectedProduct);
                       onClose();
                     }}
-                    className="mt-7 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#0A5CFF] px-6 text-[15px] font-semibold text-white shadow-[0_8px_20px_rgba(10,92,255,0.24)] transition-colors hover:bg-[#004CE6]"
+                    className="mt-7 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#0A5CFF] px-6 text-[15px] font-bold text-white shadow-[0_8px_20px_rgba(10,92,255,0.24)] transition-colors hover:bg-[#004CE6]"
                   >
                     <ShoppingBag className="h-4 w-4" />
-                    <span>Add to Bag · {formatEGP(selectedProduct.priceEgp)}</span>
+                    <span>أضف للسلة · {formatEGP(selectedProduct.priceEgp)}</span>
                   </button>
                 </div>
               </div>
@@ -718,7 +719,7 @@ export const CatalogSheet: React.FC<CatalogSheetProps> = ({
                         key={cat.id}
                         type="button"
                         onClick={() => setCategory(cat.id)}
-                        className={`h-9 shrink-0 rounded-full px-4 text-[13px] font-semibold transition-colors whitespace-nowrap ${
+                        className={`h-9 shrink-0 rounded-full px-4 text-[13.5px] font-bold transition-colors whitespace-nowrap ${
                           active
                             ? 'bg-[#0A0A0A] text-white'
                             : 'bg-[#EEEEEE] text-[#0A0A0A] hover:bg-[#E2E2E4]'
@@ -751,17 +752,17 @@ export const CatalogSheet: React.FC<CatalogSheetProps> = ({
                           <button
                             type="button"
                             onClick={() => onSelectProduct(product)}
-                            className="block truncate text-left text-[14.5px] font-semibold text-[#0A0A0A] hover:text-[#0A5CFF]"
+                            className="block truncate text-right text-[15px] font-bold text-[#0A0A0A] hover:text-[#0A5CFF]"
                           >
                             {product.name}
                           </button>
-                          <span className="tabular-nums text-[13.5px] font-medium text-[#6B6B6B]">
+                          <span className="tabular-nums text-[14px] font-semibold text-[#6B6B6B]">
                             {formatEGP(product.priceEgp)}
                           </span>
                         </div>
                         <button
                           type="button"
-                          aria-label={`Add ${product.name} to bag`}
+                          aria-label={`إضافة ${product.name} للسلة`}
                           onClick={() => {
                             onAddToBag(product);
                             onClose();
@@ -784,7 +785,7 @@ export const CatalogSheet: React.FC<CatalogSheetProps> = ({
 };
 
 /* -------------------------------------------------------------------------- */
-/* 4. Info & Policy Modal (Shipping, Returns, Contact, Terms, Privacy)        */
+/* 4. Info & Policy Modal                                                     */
 /* -------------------------------------------------------------------------- */
 
 const INFO_CONTENT: Record<
@@ -792,45 +793,45 @@ const INFO_CONTENT: Record<
   { title: string; subtitle: string; body: string[] }
 > = {
   shipping: {
-    title: 'Egypt-Wide Shipping',
-    subtitle: 'Delivered nationwide via QP Express',
+    title: 'شحن لكل محافظات مصر',
+    subtitle: 'توصيل سريع وآمن عبر QP Express',
     body: [
-      'Cairo & Giza orders arrive within 24–48 hours. Alexandria, Delta, Canal, and Upper Egypt governorates arrive within 2–4 business days.',
-      'Every CAPITAL cap ships inside a custom double-wall crush-proof box so the crown and curved brim arrive in crisp factory shape.',
-      'Standard delivery is LE 65.00 nationwide and automatically free on all orders over LE 1,200.00. Live SMS and WhatsApp tracking is included on every dispatch.',
+      'طلبات القاهرة والجيزة تصل خلال 24 إلى 48 ساعة، وباقي المحافظات خلال 2 إلى 4 أيام عمل.',
+      'كل كاب من كابيتال يُشحن داخل كرتونة مقوّاة مخصصة تحافظ على شكل التاج والحافة المنحنية أثناء النقل.',
+      'سعر الشحن الموحد 65.00 ج.م، ويصبح الشحن مجانياً تلقائياً للطلبات فوق 1,200.00 ج.م مع رسالة تتبع مباشرة.',
     ],
   },
   returns: {
-    title: 'Return & Exchange',
-    subtitle: '14-day hassle-free exchanges across Egypt',
+    title: 'الاستبدال والاسترجاع',
+    subtitle: 'استبدال سهل خلال 14 يوم في كل المحافظات',
     body: [
-      'Need a different color or crown fit? You may exchange or return any unworn cap with original tags and rigid box within 14 days of delivery.',
-      'Courier pickup can be scheduled directly through WhatsApp support with zero restocking fees.',
+      'تقدر تستبدل أو تسترجع أي كاب خلال 14 يوم من الاستلام طالما كان بحالته الأصلية ولم يُستخدم مع الكرتونة الأصلية.',
+      'لترتيب المندوب تواصل معنا مباشرة عبر واتساب بدون أي رسوم إضافية على التجهيز.',
     ],
   },
   contact: {
-    title: 'Contact CAPITAL',
-    subtitle: 'Cairo Studio & Customer Care',
+    title: 'تواصل مع كابيتال',
+    subtitle: 'استوديو القاهرة وخدمة العملاء',
     body: [
-      'WhatsApp & Order Care: +20 100 248 9012 (Daily 10:00 AM – 10:00 PM EET)',
-      'Instagram & TikTok: @capitalcaps.eg',
-      'Email: care@capitalcaps.eg',
+      'واتساب وخدمة الطلبات: 201002489012+ (يومياً من 10 صباحاً حتى 10 مساءً)',
+      'إنستجرام وتيك توك: @capitalcaps.eg',
+      'البريد الإلكتروني: care@capitalcaps.eg',
     ],
   },
   terms: {
-    title: 'Terms of Service',
-    subtitle: 'CAPITAL E-Commerce Egypt',
+    title: 'الشروط والأحكام',
+    subtitle: 'متجر كابيتال مصر',
     body: [
-      'All prices are listed in Egyptian Pounds (EGP / LE) inclusive of VAT. Limited edition drops are fulfilled in order sequence while stock lasts.',
-      'By placing an order, you agree to inspect your parcel upon delivery when selecting Cash on Delivery.',
+      'جميع الأسعار بالجنيه المصري وشاملة الضريبة. الإصدارات المحدودة تُجهز حسب أولوية تأكيد الطلب حتى نفاد الكمية.',
+      'يحق للعميل معاينة الشحنة عند الاستلام قبل الدفع.',
     ],
   },
   privacy: {
-    title: 'Privacy Policy',
-    subtitle: 'Your data stays strictly for fulfillment',
+    title: 'سياسة الخصوصية',
+    subtitle: 'بياناتك محفوظة لتوصيل طلبك فقط',
     body: [
-      'We collect only the name, phone number, and delivery address needed to dispatch your order through QP Express and send live tracking notifications.',
-      'We never sell or share customer details with third-party advertisers.',
+      'نستخدم بيانات الاسم والهاتف والعنوان فقط لشحن طلبك عبر QP Express وإرسال تحديثات التتبع.',
+      'لا نشارك بيانات عملائنا مع أي جهات إعلانية خارجية.',
     ],
   },
 };
@@ -868,24 +869,24 @@ export const InfoModal: React.FC<InfoModalProps> = ({ topic, onClose }) => {
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h2 className="text-[22px] font-bold tracking-[-0.03em] text-[#0A0A0A]">
+                <h2 className="text-[22px] font-extrabold text-[#0A0A0A]">
                   {content.title}
                 </h2>
-                <p className="mt-1 text-[13.5px] font-medium text-[#0A5CFF]">
+                <p className="mt-1 text-[14px] font-semibold text-[#0A5CFF]">
                   {content.subtitle}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                aria-label={`Close ${content.title}`}
+                aria-label={`إغلاق ${content.title}`}
                 className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#F3F3F5] text-[#0A0A0A] hover:bg-[#E6E6EA]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="mt-5 space-y-3.5 text-[14.5px] leading-[1.65] text-[#6B6B6B]">
+            <div className="mt-5 space-y-3.5 text-[15px] leading-[1.7] text-[#6B6B6B]">
               {content.body.map((paragraph, i) => (
                 <p key={i}>{paragraph}</p>
               ))}
@@ -894,9 +895,9 @@ export const InfoModal: React.FC<InfoModalProps> = ({ topic, onClose }) => {
             <button
               type="button"
               onClick={onClose}
-              className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-full bg-[#0A0A0A] text-[14px] font-semibold text-white hover:bg-black/85"
+              className="mt-6 inline-flex h-11 w-full items-center justify-center rounded-full bg-[#0A0A0A] text-[14.5px] font-bold text-white hover:bg-black/85"
             >
-              Got it
+              فهمت
             </button>
           </motion.div>
         </div>
