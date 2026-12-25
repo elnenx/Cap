@@ -1,0 +1,6 @@
+{
+  "name": "CAPITAL — Limited Edition Caps",
+  "description": "Premium motion-rich e-commerce storefront for CAPITAL limited edition caps with Egypt-wide shipping and curated originals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
