@@ -235,34 +235,34 @@ export const LegendsAndShippingSection: React.FC<
       <div
         id="legends"
         ref={legendsSectionRef}
-        className="mx-auto flex max-w-[920px] scroll-mt-24 flex-col items-center px-6 pb-20 pt-10 text-center sm:pb-28 sm:pt-16"
+        className="mx-auto flex max-w-[920px] scroll-mt-24 flex-col items-center px-6 pb-20 pt-8 text-center sm:pb-28 sm:pt-14"
       >
-        <div className="inline-flex items-center gap-2 rounded-full border border-black/[0.08] bg-white py-1 pl-3.5 pr-1 shadow-[0_2px_10px_rgba(10,10,10,0.03)]">
-          <span className="rounded-full bg-[#ECECEE] px-2.5 py-0.5 text-[12px] font-bold text-[#5E5E63]">
-            جديد
+        <div className="inline-flex items-center gap-2 rounded-full border border-black/[0.08] bg-white py-1 pl-1 pr-3.5 shadow-[0_2px_10px_rgba(10,10,10,0.03)]">
+          <span className="rounded-full bg-[#ECECEE] px-2.5 py-0.5 text-[12px] font-semibold text-[#5E5E63]">
+            New
           </span>
           <span className="text-[13px] font-medium text-[#6B6B6B]">
-            الكولكشن الجديد كلياً
+            The all new collection
           </span>
         </div>
 
-        <h2 className="mt-4 text-[40px] font-extrabold leading-[1.12] tracking-[-0.02em] text-[#0A0A0A] sm:text-[52px] md:text-[60px]">
-          للأساطير
+        <h2 className="mt-4 text-[40px] font-bold leading-[1.06] tracking-[-0.035em] text-[#0A0A0A] sm:text-[52px] md:text-[60px]">
+          For the
           <br />
-          فقط
+          Legends
         </h2>
 
         {/* Interactive scroll-tilting Legends Navy/Beige Cap + soft elliptical shadow */}
         <button
           type="button"
           onClick={() => onSelectProduct(legendsCap)}
-          aria-label={`عرض تفاصيل ${legendsCap.name}`}
+          aria-label={`View ${legendsCap.name} details`}
           className="group relative my-8 flex w-full max-w-[330px] flex-col items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0A5CFF] sm:my-12 sm:max-w-[430px]"
         >
           <img
             ref={legendsCapRef}
             src="/assets/cap-legends.png"
-            alt="كاب كحلي غامق بمقدمة بيج من كولكشن الأساطير"
+            alt="Deep navy cap with sand beige brim from the Legends collection"
             referrerPolicy="no-referrer"
             className="relative z-10 h-auto w-full object-contain transition-transform duration-300 group-hover:scale-[1.03] will-change-transform"
           />
@@ -273,17 +273,17 @@ export const LegendsAndShippingSection: React.FC<
           />
         </button>
 
-        <p className="max-w-[350px] text-[15.5px] leading-[1.7] text-[#6B6B6B] sm:max-w-[470px] sm:text-[16.5px]">
-          كولكشن الأساطير متاح الآن بتشكيلة كابات يومية فاخرة مصممة للراحة
-          والإطلالة العصرية.
+        <p className="max-w-[340px] text-[15.5px] leading-[1.6] text-[#6B6B6B] sm:max-w-[460px] sm:text-[16.5px]">
+          The Legends collection is now live, featuring everyday caps crafted for
+          comfort and timeless street style.
         </p>
 
         <button
           type="button"
           onClick={onShopLegends}
-          className="mt-7 inline-flex h-12 items-center justify-center rounded-full bg-[#0A5CFF] px-8 text-[15px] font-bold text-white shadow-[0_8px_22px_rgba(10,92,255,0.28)] transition-all duration-200 hover:bg-[#004CE6] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5CFF] whitespace-nowrap"
+          className="mt-7 inline-flex h-12 items-center justify-center rounded-full bg-[#0A5CFF] px-8 text-[15px] font-semibold text-white shadow-[0_8px_22px_rgba(10,92,255,0.28)] transition-all duration-200 hover:bg-[#004CE6] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5CFF] whitespace-nowrap"
         >
-          تسوّق الكولكشن
+          Shop Collection
         </button>
       </div>
 
@@ -292,23 +292,23 @@ export const LegendsAndShippingSection: React.FC<
         id="shipping"
         className="mx-auto flex max-w-[920px] scroll-mt-24 flex-col items-center px-6 pt-12 text-center sm:pt-20"
       >
-        <h2 className="text-[36px] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#0A0A0A] sm:text-[48px] md:text-[54px]">
-          شحن لكل
+        <h2 className="text-[36px] font-bold leading-[1.08] tracking-[-0.035em] text-[#0A0A0A] sm:text-[48px] md:text-[54px]">
+          Egypt Wide
           <br />
-          محافظات مصر
+          Shipping
         </h2>
 
-        <p className="mt-4 max-w-[350px] text-[15.5px] leading-[1.7] text-[#6B6B6B] sm:max-w-[470px] sm:text-[16.5px]">
-          نوصل لجميع المحافظات مع أفضل شركات الشحن، تغليف محكم يحافظ على شكل
-          الكاب، وتتبع مباشر لطلبك.
+        <p className="mt-4 max-w-[345px] text-[15.5px] leading-[1.6] text-[#6B6B6B] sm:max-w-[470px] sm:text-[16.5px]">
+          Delivering to every governorate with trusted partners, rigid protective
+          packaging, and live order tracking straight to your door.
         </p>
 
         <button
           type="button"
           onClick={onReadShipping}
-          className="mt-6 inline-flex h-11 items-center justify-center rounded-full bg-[#EEEEEE] px-6 text-[14px] font-bold text-[#0A0A0A] transition-colors duration-200 hover:bg-[#E2E2E4] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5CFF] whitespace-nowrap"
+          className="mt-6 inline-flex h-11 items-center justify-center rounded-full bg-[#EEEEEE] px-6 text-[14px] font-semibold text-[#0A0A0A] transition-colors duration-200 hover:bg-[#E2E2E4] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5CFF] whitespace-nowrap"
         >
-          تفاصيل الشحن
+          Read about shipping
         </button>
       </div>
 
@@ -318,10 +318,7 @@ export const LegendsAndShippingSection: React.FC<
         data-testid="shipping-animation-stage"
         className="relative mt-4 h-[210vh] w-full sm:h-[225vh]"
       >
-        <div
-          dir="ltr"
-          className="sticky top-[74px] flex h-[calc(100svh-74px)] w-full items-center justify-center overflow-hidden"
-        >
+        <div className="sticky top-[74px] flex h-[calc(100svh-74px)] w-full items-center justify-center overflow-hidden">
           <div className="relative mx-auto flex h-full w-full max-w-[1220px] items-center justify-center">
             {/* Enlarged Falling Box 1 */}
             <img
@@ -387,7 +384,7 @@ export const LegendsAndShippingSection: React.FC<
             <img
               ref={tuktukRef}
               src="/assets/tuktuk.png"
-              alt="توك توك توصيل كابيتال يحمل صناديق شحن لكل محافظات مصر"
+              alt="CAPITAL delivery tuk-tuk carrying branded shipping boxes across Egypt"
               referrerPolicy="no-referrer"
               className="pointer-events-none relative z-20 w-[345px] max-w-none object-contain drop-shadow-[0_24px_26px_rgba(10,10,10,0.16)] sm:w-[480px] md:w-[570px] will-change-transform"
             />

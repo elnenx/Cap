@@ -18,14 +18,14 @@ export const FloatingHeader: React.FC<FloatingHeaderProps> = ({
   return (
     <header className="fixed top-3 left-4 right-4 z-50 pointer-events-none">
       <div className="pointer-events-auto mx-auto flex h-14 max-w-[1080px] items-center justify-between gap-6 rounded-[20px] border border-black/[0.04] bg-white/95 px-5 shadow-[0_8px_28px_rgba(10,10,10,0.06)] backdrop-blur-md">
-        {/* Brand mark */}
+        {/* Left: Black iconic brand mark */}
         <a
           href="#hero"
           onClick={(e) => {
             e.preventDefault();
             onNavigate('hero');
           }}
-          aria-label={`الرئيسية — ${BRAND_NAME}`}
+          aria-label={`${BRAND_NAME} Home`}
           className="inline-flex h-10 items-center gap-2 text-[#0A0A0A] transition-opacity hover:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5CFF] shrink-0"
         >
           <svg
@@ -46,8 +46,8 @@ export const FloatingHeader: React.FC<FloatingHeaderProps> = ({
 
         {/* Desktop navigation links */}
         <nav
-          aria-label="التنقل الرئيسي"
-          className="hidden md:flex items-center gap-7 text-[14.5px] font-semibold text-[#6B6B6B]"
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center gap-7 text-[14px] font-medium text-[#6B6B6B]"
         >
           <a
             href="#legends"
@@ -57,7 +57,7 @@ export const FloatingHeader: React.FC<FloatingHeaderProps> = ({
             }}
             className="whitespace-nowrap shrink-0 transition-colors hover:text-[#0A0A0A]"
           >
-            الأساطير
+            Legends
           </a>
           <a
             href="#originals"
@@ -67,7 +67,7 @@ export const FloatingHeader: React.FC<FloatingHeaderProps> = ({
             }}
             className="whitespace-nowrap shrink-0 transition-colors hover:text-[#0A0A0A]"
           >
-            الأصلي
+            Originals
           </a>
           <a
             href="#bestsellers"
@@ -77,7 +77,7 @@ export const FloatingHeader: React.FC<FloatingHeaderProps> = ({
             }}
             className="whitespace-nowrap shrink-0 transition-colors hover:text-[#0A0A0A]"
           >
-            الأكثر مبيعاً
+            Best sellers
           </a>
           <a
             href="#faq"
@@ -87,19 +87,19 @@ export const FloatingHeader: React.FC<FloatingHeaderProps> = ({
             }}
             className="whitespace-nowrap shrink-0 transition-colors hover:text-[#0A0A0A]"
           >
-            الأسئلة الشائعة
+            FAQ
           </a>
         </nav>
 
-        {/* Actions: Bag icon + two-line menu icon */}
+        {/* Right: Bag icon + two-line menu icon */}
         <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             onClick={onOpenCart}
             aria-label={
               cartCount > 0
-                ? `فتح سلة التسوق (${cartCount} منتج)`
-                : 'فتح سلة التسوق'
+                ? `Open shopping bag (${cartCount} items)`
+                : 'Open shopping bag'
             }
             className="relative inline-flex h-10 w-10 items-center justify-center rounded-full text-[#0A0A0A] transition-colors hover:bg-black/[0.05] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5CFF]"
           >
@@ -117,7 +117,7 @@ export const FloatingHeader: React.FC<FloatingHeaderProps> = ({
           <button
             type="button"
             onClick={onOpenMenu}
-            aria-label="فتح القائمة"
+            aria-label="Open navigation menu"
             className="inline-flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-full text-[#0A0A0A] transition-colors hover:bg-black/[0.05] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5CFF]"
           >
             <span className="block h-[1.8px] w-[18px] rounded-full bg-current" />

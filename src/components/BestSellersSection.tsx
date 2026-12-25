@@ -22,7 +22,7 @@ export const BestSellersSection: React.FC<BestSellersSectionProps> = ({
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: 'start',
     containScroll: 'trimSnaps',
-    direction: 'rtl',
+    direction: 'ltr',
     dragFree: false,
   });
 
@@ -57,20 +57,20 @@ export const BestSellersSection: React.FC<BestSellersSectionProps> = ({
         {/* Heading + View all pill */}
         <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="text-[32px] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#0A0A0A] sm:text-[42px]">
-              الأكثر مبيعاً
+            <h2 className="text-[32px] font-bold leading-[1.1] tracking-[-0.03em] text-[#0A0A0A] sm:text-[42px]">
+              Best sellers
             </h2>
             <button
               type="button"
               onClick={onViewAll}
-              className="mt-3 inline-flex h-9 items-center justify-center rounded-full bg-[#EEEEEE] px-4 text-[13.5px] font-bold text-[#0A0A0A] transition-colors hover:bg-[#E2E2E4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5CFF] whitespace-nowrap"
+              className="mt-3 inline-flex h-9 items-center justify-center rounded-full bg-[#EEEEEE] px-4 text-[13.5px] font-semibold text-[#0A0A0A] transition-colors hover:bg-[#E2E2E4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5CFF] whitespace-nowrap"
             >
-              عرض الكل
+              View all
             </button>
           </div>
         </div>
 
-        {/* Embla Horizontal Carousel (RTL) */}
+        {/* Embla Horizontal Carousel */}
         <div className="relative mt-7">
           <div ref={emblaRef} className="overflow-hidden">
             <div className="flex gap-4 sm:gap-6">
@@ -83,12 +83,12 @@ export const BestSellersSection: React.FC<BestSellersSectionProps> = ({
                     <button
                       type="button"
                       onClick={() => onSelectProduct(product)}
-                      aria-label={`عرض تفاصيل ${product.name}`}
+                      aria-label={`View ${product.name} details`}
                       className="block aspect-square w-full p-7 sm:p-9 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#0A5CFF]"
                     >
                       <img
                         src={product.image}
-                        alt={`كاب ${product.name} ${product.colorName}`}
+                        alt={`${product.name} ${product.colorName} cap`}
                         referrerPolicy="no-referrer"
                         className="h-full w-full object-contain drop-shadow-[0_14px_18px_rgba(10,10,10,0.14)] transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:scale-[1.03]"
                       />
@@ -98,11 +98,11 @@ export const BestSellersSection: React.FC<BestSellersSectionProps> = ({
                     <button
                       type="button"
                       onClick={() => onQuickAdd(product)}
-                      aria-label={`إضافة ${product.name} للسلة`}
-                      className="absolute bottom-3.5 right-3.5 inline-flex h-9 items-center gap-1.5 rounded-full bg-white/90 px-3.5 text-[13px] font-bold text-[#0A0A0A] shadow-sm backdrop-blur-sm transition-all duration-200 hover:bg-[#0A0A0A] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5CFF]"
+                      aria-label={`Add ${product.name} to bag`}
+                      className="absolute bottom-3.5 right-3.5 inline-flex h-9 items-center gap-1.5 rounded-full bg-white/90 px-3.5 text-[13px] font-semibold text-[#0A0A0A] shadow-sm backdrop-blur-sm transition-all duration-200 hover:bg-[#0A0A0A] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5CFF]"
                     >
                       <Plus className="h-3.5 w-3.5" strokeWidth={2.3} />
-                      <span>أضف</span>
+                      <span>Add</span>
                     </button>
                   </div>
 
@@ -111,14 +111,14 @@ export const BestSellersSection: React.FC<BestSellersSectionProps> = ({
                     <button
                       type="button"
                       onClick={() => onSelectProduct(product)}
-                      className="text-right text-[16.5px] font-bold leading-snug text-[#0A0A0A] transition-colors hover:text-[#0A5CFF]"
+                      className="text-left text-[16.5px] font-semibold leading-snug text-[#0A0A0A] transition-colors hover:text-[#0A5CFF]"
                     >
                       {product.name}
                     </button>
                     <span className="mt-0.5 text-[13.5px] text-[#6B6B6B]">
                       {product.subtitle}
                     </span>
-                    <span className="tabular-nums mt-2 text-[15px] font-bold text-[#0A0A0A]">
+                    <span className="tabular-nums mt-2 text-[15px] font-semibold text-[#0A0A0A]">
                       {formatEGP(product.priceEgp)}
                     </span>
                   </div>
@@ -127,34 +127,34 @@ export const BestSellersSection: React.FC<BestSellersSectionProps> = ({
             </div>
           </div>
 
-          {/* Previous arrow (on right in RTL) */}
+          {/* Previous arrow (on left in LTR) */}
           {canScrollPrev && (
             <button
               type="button"
               onClick={() => emblaApi?.scrollPrev()}
-              aria-label="المنتجات السابقة"
-              className="absolute right-2 top-[38%] z-20 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm transition-all hover:bg-black/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5CFF]"
-            >
-              <ChevronRight className="h-5 w-5" strokeWidth={2} />
-            </button>
-          )}
-
-          {/* Next arrow (on left in RTL) */}
-          {canScrollNext && (
-            <button
-              type="button"
-              onClick={() => emblaApi?.scrollNext()}
-              aria-label="المنتجات التالية"
-              data-testid="bestsellers-next"
+              aria-label="Previous best sellers"
               className="absolute left-2 top-[38%] z-20 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm transition-all hover:bg-black/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5CFF]"
             >
               <ChevronLeft className="h-5 w-5" strokeWidth={2} />
             </button>
           )}
 
+          {/* Next arrow (on right in LTR) */}
+          {canScrollNext && (
+            <button
+              type="button"
+              onClick={() => emblaApi?.scrollNext()}
+              aria-label="Next best sellers"
+              data-testid="bestsellers-next"
+              className="absolute right-2 top-[38%] z-20 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm transition-all hover:bg-black/65 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5CFF]"
+            >
+              <ChevronRight className="h-5 w-5" strokeWidth={2} />
+            </button>
+          )}
+
           {/* Snap indicator dots */}
           <div
-            aria-label="موقع العرض"
+            aria-label="Carousel position"
             className="mt-6 flex items-center justify-center gap-1.5"
           >
             {bestSellers.map((item, idx) => (
@@ -162,7 +162,7 @@ export const BestSellersSection: React.FC<BestSellersSectionProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => emblaApi?.scrollTo(idx)}
-                aria-label={`الانتقال للمنتج ${idx + 1}`}
+                aria-label={`Go to slide ${idx + 1}`}
                 className={`h-1.5 rounded-full transition-all duration-200 ${
                   selectedSnap === idx
                     ? 'w-5 bg-[#0A0A0A]'

@@ -14,19 +14,22 @@ export interface HeroTheme {
   label: string;
   productId: string;
   image: string;
-  gradientFrom: string;
-  gradientTo: string;
+  gradientTop: string;
+  gradientMid: string;
+  gradientBottom: string;
   titleColor: string;
+  badgeBg: string;
   badgeBorder: string;
   badgeChipBg: string;
   badgeChipText: string;
   badgeText: string;
-  cubeTopStart: string;
-  cubeTopEnd: string;
-  cubeLeftStart: string;
-  cubeLeftMid: string;
-  cubeRightStart: string;
-  cubeRightMid: string;
+  cubeTopApex: string;
+  cubeTopBase: string;
+  cubeLeftTop: string;
+  cubeLeftBottom: string;
+  cubeRightTop: string;
+  cubeRightBottom: string;
+  cubeEdge: string;
   dotColor: string;
 }
 
@@ -65,70 +68,79 @@ export interface FaqItem {
   answer: string;
 }
 
-export const BRAND_NAME = 'كابيتال';
-export const FOOTER_WORD = 'كابات';
+export const BRAND_NAME = 'CAPITAL';
+export const FOOTER_WORD = 'CAPS';
 export const FREE_SHIPPING_THRESHOLD_EGP = 1200;
 export const STANDARD_SHIPPING_EGP = 65;
 
 export const HERO_THEMES: HeroTheme[] = [
   {
     id: 'black',
-    label: 'أسود',
+    label: 'Black',
     productId: 'cap-no-time-black',
     image: '/assets/cap-black.png',
-    gradientFrom: '#F0F0F2',
-    gradientTo: '#BDBDC2',
+    gradientTop: '#F4F4F5',
+    gradientMid: '#D6D6DA',
+    gradientBottom: '#B8B8BE',
     titleColor: '#66666A',
-    badgeBorder: 'rgba(102, 102, 106, 0.3)',
-    badgeChipBg: '#7A7A80',
+    badgeBg: 'rgba(235, 235, 238, 0.72)',
+    badgeBorder: 'rgba(110, 110, 118, 0.34)',
+    badgeChipBg: '#7E7E85',
     badgeChipText: '#FFFFFF',
-    badgeText: '#47474B',
-    cubeTopStart: 'rgba(255, 255, 255, 0.96)',
-    cubeTopEnd: 'rgba(232, 232, 238, 0.88)',
-    cubeLeftStart: 'rgba(246, 246, 250, 0.85)',
-    cubeLeftMid: 'rgba(216, 216, 222, 0.55)',
-    cubeRightStart: 'rgba(176, 176, 184, 0.72)',
-    cubeRightMid: 'rgba(196, 196, 204, 0.44)',
+    badgeText: '#49494E',
+    cubeTopApex: '#C8C8CE',
+    cubeTopBase: '#EFEFF2',
+    cubeLeftTop: '#F3F3F6',
+    cubeLeftBottom: '#C8C8CE',
+    cubeRightTop: '#A4A4AC',
+    cubeRightBottom: '#C6C6CC',
+    cubeEdge: 'rgba(255, 255, 255, 0.85)',
     dotColor: '#2B2B2F',
   },
   {
     id: 'sky',
-    label: 'سماوي',
+    label: 'Sky',
     productId: 'cap-polo-sky',
     image: '/assets/cap-sky.png',
-    gradientFrom: '#F5FBFF',
-    gradientTo: '#C7E6FA',
-    titleColor: '#6DB3E5',
-    badgeBorder: 'rgba(116, 183, 230, 0.46)',
-    badgeChipBg: '#7CBCE8',
+    gradientTop: '#FBFDFE',
+    gradientMid: '#DCEFFB',
+    gradientBottom: '#C0E2F8',
+    titleColor: '#74B7E6',
+    badgeBg: 'rgba(235, 246, 254, 0.78)',
+    badgeBorder: 'rgba(116, 183, 230, 0.45)',
+    badgeChipBg: '#84BFE9',
     badgeChipText: '#FFFFFF',
-    badgeText: '#4379A2',
-    cubeTopStart: 'rgba(255, 255, 255, 0.96)',
-    cubeTopEnd: 'rgba(226, 243, 254, 0.9)',
-    cubeLeftStart: 'rgba(244, 251, 255, 0.86)',
-    cubeLeftMid: 'rgba(205, 234, 252, 0.58)',
-    cubeRightStart: 'rgba(166, 214, 246, 0.68)',
-    cubeRightMid: 'rgba(194, 228, 250, 0.44)',
+    badgeText: '#467CA4',
+    cubeTopApex: '#C4E2F6',
+    cubeTopBase: '#F2F9FE',
+    cubeLeftTop: '#F6FBFF',
+    cubeLeftBottom: '#CAE6F8',
+    cubeRightTop: '#A3D0EE',
+    cubeRightBottom: '#CBE6F8',
+    cubeEdge: 'rgba(255, 255, 255, 0.9)',
     dotColor: '#9CCBEF',
   },
   {
     id: 'sand',
-    label: 'بيج رملي',
+    label: 'Sand',
     productId: 'cap-nerdy-sand',
     image: '/assets/cap-sand.png',
-    gradientFrom: '#FBF8F2',
-    gradientTo: '#E4D1B3',
-    titleColor: '#CEB48F',
-    badgeBorder: 'rgba(203, 178, 142, 0.48)',
-    badgeChipBg: '#C4AB89',
-    badgeChipText: '#FFFFFF',
-    badgeText: '#826C4F',
-    cubeTopStart: 'rgba(255, 253, 249, 0.96)',
-    cubeTopEnd: 'rgba(242, 231, 213, 0.9)',
-    cubeLeftStart: 'rgba(250, 244, 235, 0.86)',
-    cubeLeftMid: 'rgba(232, 215, 189, 0.58)',
-    cubeRightStart: 'rgba(209, 186, 152, 0.68)',
-    cubeRightMid: 'rgba(226, 208, 180, 0.44)',
+    gradientTop: '#FCFBF8',
+    gradientMid: '#EDE1CE',
+    gradientBottom: '#DECBA9',
+    titleColor: '#D8C2A2',
+    badgeBg: 'rgba(244, 236, 223, 0.78)',
+    badgeBorder: 'rgba(196, 174, 141, 0.5)',
+    badgeChipBg: '#DECBA9',
+    badgeChipText: '#5F4E37',
+    badgeText: '#6B583F',
+    cubeTopApex: '#DFCCA9',
+    cubeTopBase: '#F6EFE3',
+    cubeLeftTop: '#FBF7F0',
+    cubeLeftBottom: '#E6D6BC',
+    cubeRightTop: '#CDB792',
+    cubeRightBottom: '#E2D0B2',
+    cubeEdge: 'rgba(255, 252, 246, 0.88)',
     dotColor: '#DFC7A5',
   },
 ];
@@ -136,127 +148,127 @@ export const HERO_THEMES: HeroTheme[] = [
 export const PRODUCTS: CapProduct[] = [
   {
     id: 'cap-sri-lanka',
-    name: 'سريلانكا',
-    subtitle: 'كاب',
+    name: 'Sri Lanka',
+    subtitle: 'Cap',
     priceEgp: 310,
     image: '/assets/cap-espresso.png',
     category: 'cotton',
-    colorName: 'إسبريسو مغسول',
-    badge: 'الأكثر مبيعاً',
+    colorName: 'Washed Espresso',
+    badge: 'Best seller',
     description:
-      'قطن تويل مصبوغ ومغسول بملمس ناعم وقصّة مريحة تناسب اللبس اليومي طوال السنة.',
-    fit: 'قصّة 6 ألواح مرنة مع قفل معدني قابل للتعديل (54–61 سم)',
-    fabric: 'قطن مصري ممشط 100%، وزن 290 جم',
+      'Garment-dyed brushed cotton twill with a soft unstructured crown and subtle vintage patina for effortless daily rotation.',
+    fit: 'Unstructured 6-panel, adjustable antique brass buckle (54–61 cm)',
+    fabric: '100% Combed Egyptian Cotton Twill, 290 GSM',
   },
   {
     id: 'cap-ymr-track',
-    name: 'تراك كلوب',
-    subtitle: 'كاب',
+    name: 'YMR Track Club',
+    subtitle: 'Cap',
     priceEgp: 290,
     image: '/assets/cap-cream.png',
     category: 'stock',
-    colorName: 'كريمي فينتاج',
-    badge: 'الأكثر مبيعاً',
+    colorName: 'Vintage Cream',
+    badge: 'Best seller',
     description:
-      'تصميم رياضي خفيف بلون كريمي هادئ مع خياطة دقيقة وفتحات تهوية مريحة.',
-    fit: 'مقاس متوسط وحافة منحنية مع شريط خلفي سريع الضبط',
-    fabric: 'قطن عضوي مغسول 100% مع بطانة تمتص الرطوبة',
+      'Lightweight athletic silhouette finished in warm stone cream with crisp tonal panel stitching and breathable eyelets.',
+    fit: 'Mid-profile curved visor, quick-adjust woven strap',
+    fabric: '100% Washed Organic Cotton, soft moisture sweatband',
   },
   {
     id: 'cap-limited-1938',
-    name: 'إصدار محدود 1938',
-    subtitle: 'كاب',
+    name: 'Limited Edition 1938',
+    subtitle: 'Cap',
     priceEgp: 340,
     image: '/assets/cap-charcoal.png',
     category: 'originals',
-    colorName: 'فحمي فينتاج',
-    badge: 'إصدار محدود',
+    colorName: 'Charcoal Washed',
+    badge: 'Limited run',
     description:
-      'خامة قطن فحمي مغسول بتطريز أبيض بارز وتفاصيل عتيقة مختارة من شركاء معتمدين.',
-    fit: 'قصّة مريحة منخفضة مع قفل ستانلس مطفي',
-    fabric: 'قطن ثقيل مغسول بالحجر 100%',
+      'Heavy-wash charcoal canvas with raised white archival embroidery and distressed brim detailing curated from verified retail stock.',
+    fit: 'Relaxed low-crown dad fit, brushed steel slider',
+    fabric: '100% Heavyweight Stone-Washed Cotton',
   },
   {
     id: 'cap-legends-navy',
-    name: 'الأساطير ثنائي اللون',
-    subtitle: 'كاب',
+    name: 'Legends Two-Tone',
+    subtitle: 'Cap',
     priceEgp: 330,
     image: '/assets/cap-legends.png',
     category: 'legends',
-    colorName: 'كحلي غامق / بيج',
-    badge: 'كولكشن جديد',
+    colorName: 'Deep Navy / Sand Brim',
+    badge: 'New collection',
     description:
-      'تاج كحلي عميق مع مقدمة بيج دافئة من كولكشن الأساطير، ثبات ممتاز وأناقة يومية.',
-    fit: 'قصّة متماسكة من 6 ألواح وقفل خلفي مخفي',
-    fabric: 'قطن تويل ثقيل 100% مع مقدمة بملمس شمواه ناعم',
+      'Signature deep navy crown paired with a warm cream contrast visor from The Legends collection—balanced structure for everyday wear.',
+    fit: 'Structured 6-panel crown, hidden strapback closure',
+    fabric: '100% Heavy Twill Cotton with contrast suede-touch brim',
   },
   {
     id: 'cap-boston-heritage',
-    name: 'بوسطن كلاسيك',
-    subtitle: 'كاب',
+    name: 'Boston Cap',
+    subtitle: 'Cap',
     priceEgp: 310,
     image: '/assets/cap-forest.png',
     category: 'cutting',
-    colorName: 'أخضر زيتي داكن',
+    colorName: 'Forest Pine',
     description:
-      'لون أخضر داكن بقصّة هندسية متوازنة وحافة مقوّسة تحافظ على شكلها مع الاستخدام.',
-    fit: 'مقاس كلاسيكي وقفل معدني مطابق للون',
-    fabric: 'قطن تويل ناعم 100%',
+      'Deep pine-dyed heavyweight cotton cut with crisp six-panel geometry and pre-curved visor engineered to hold its line.',
+    fit: 'Classic medium crown, tonal metal clasp',
+    fabric: '100% Brushed Cotton Twill',
   },
   {
     id: 'cap-no-time-black',
-    name: 'كابيتال أسود مطفي',
-    subtitle: 'كاب',
+    name: 'CAPITAL Matte Black',
+    subtitle: 'Cap',
     priceEgp: 330,
     image: '/assets/cap-black.png',
     category: 'polo',
-    colorName: 'أسود مطفي',
-    badge: 'إصدار محدود',
+    colorName: 'Matte Black',
+    badge: 'Limited edition',
     description:
-      'الإصدار الأيقوني الأسود المطفي بتقفيل متقن وخفة مثالية للبس طوال اليوم.',
-    fit: 'حزام خلفي قابل للتعديل لجميع المقاسات (54–62 سم)',
-    fabric: 'قطن مصري ممشط فاخر 100%',
+      'Our flagship tonal black edition with enzyme-washed depth, subtle stitched paneling, and an all-day featherlight sweatband.',
+    fit: 'Universal adjustable strap (54–62 cm)',
+    fabric: '100% Premium Combed Cotton Twill',
   },
   {
     id: 'cap-polo-sky',
-    name: 'كابيتال سماوي',
-    subtitle: 'كاب',
+    name: 'CAPITAL Sky Cotton',
+    subtitle: 'Cap',
     priceEgp: 320,
     image: '/assets/cap-sky.png',
     category: 'polo',
-    colorName: 'أزرق سماوي مغسول',
-    badge: 'إصدار محدود',
+    colorName: 'Washed Sky Blue',
+    badge: 'Limited edition',
     description:
-      'أزرق سماوي هادئ من القطن المغسول بفتحات تهوية عملية لأجواء الصيف واللبس الكاجوال.',
-    fit: 'حزام خلفي قابل للتعديل لجميع المقاسات (54–62 سم)',
-    fabric: 'قطن مصري مغسول ناعم 100%',
+      'Sun-washed sky blue cotton twill with soft breathable eyelets—crafted for bright Cairo days and effortless monochrome fits.',
+    fit: 'Universal adjustable strap (54–62 cm)',
+    fabric: '100% Soft-Wash Egyptian Cotton',
   },
   {
     id: 'cap-nerdy-sand',
-    name: 'كابيتال بيج رملي',
-    subtitle: 'كاب',
+    name: 'CAPITAL Desert Sand',
+    subtitle: 'Cap',
     priceEgp: 320,
     image: '/assets/cap-sand.png',
     category: 'cotton',
-    colorName: 'بيج رملي دافئ',
-    badge: 'إصدار محدود',
+    colorName: 'Warm Sand Beige',
+    badge: 'Limited edition',
     description:
-      'لون بيج رملي دافئ بملمس ناعم وخياطة مقوّاة من ستة صفوف على الحافة الأمامية.',
-    fit: 'حزام خلفي قابل للتعديل لجميع المقاسات (54–62 سم)',
-    fabric: 'قطن مصري ممشط 100%',
+      'Warm desert sand colorway washed for a broken-in hand feel straight out of the box with reinforced six-row brim stitching.',
+    fit: 'Universal adjustable strap (54–62 cm)',
+    fabric: '100% Combed Egyptian Cotton Twill',
   },
   {
     id: 'cap-florida-burgundy',
-    name: 'فلوريدا قطن',
-    subtitle: 'كاب',
+    name: 'Florida Cotton',
+    subtitle: 'Cap',
     priceEgp: 310,
     image: '/assets/cap-burgundy.png',
     category: 'cutting',
-    colorName: 'نبيتي مغسول',
+    colorName: 'Washed Burgundy',
     description:
-      'قطن نبيتي بدرجة هادئة وقصّة مريحة تمنحك مظهراً مختلفاً وأنيقاً في كل وقت.',
-    fit: 'قصّة مريحة منخفضة مع قفل نحاسي',
-    fabric: 'قطن مغسول 100%',
+      'Rich sun-faded burgundy twill cut for relaxed coastal styling with soft inner taping and breathable crown ventilation.',
+    fit: 'Low-profile relaxed fit, brass slider strap',
+    fabric: '100% Garment-Washed Cotton',
   },
 ];
 
@@ -272,57 +284,57 @@ export const BEST_SELLER_IDS = [
 export const LIFESTYLE_TILES: LifestyleTile[] = [
   {
     id: 'tile-cotton',
-    title: 'قطن',
+    title: 'COTTON',
     category: 'cotton',
     image: '/assets/tile-cotton.jpg',
-    alt: 'جلسة تصوير خارجية لكاب كابيتال قطن تحت ضوء الشمس',
+    alt: 'Editorial lookbook featuring CAPITAL Cotton cap outdoors in natural sunlight',
   },
   {
     id: 'tile-polo',
-    title: 'بولو',
+    title: 'POLO',
     category: 'polo',
     image: '/assets/tile-polo.jpg',
-    alt: 'إطلالة كاب كابيتال بولو أسود مطفي بستايل عصري',
+    alt: 'Editorial duo wearing matte black CAPITAL Polo caps and heavyweight hoodies',
   },
   {
     id: 'tile-stock',
-    title: 'ستوك',
+    title: 'STOCK',
     category: 'stock',
     image: '/assets/tile-stock.jpg',
-    alt: 'مجموعة كابات ستوك مختارة من كابيتال على خلفية جينز',
+    alt: 'Curated CAPITAL Stock editions styled on indigo denim and neutral stone',
   },
   {
     id: 'tile-cutting',
-    title: 'قصّات',
+    title: 'CUTTING',
     category: 'cutting',
     image: '/assets/tile-cutting.jpg',
-    alt: 'تشكيلة قصّات كابيتال المصورة في الاستوديو',
+    alt: 'Overhead flatlay of CAPITAL Cutting series caps arranged in studio light',
   },
 ];
 
 export const APPROACH_FEATURES: FeatureItem[] = [
   {
     id: 'feat-cotton',
-    title: 'قطن فاخر',
-    description: 'خامات مختارة بعناية فائقة',
+    title: 'Premium Cotton',
+    description: 'Carefully selected materials',
     icon: 'cotton',
   },
   {
     id: 'feat-style',
-    title: 'ستايل مميز',
-    description: 'خليك مختلف وسط الكل',
+    title: 'Unique Style',
+    description: 'Stand out from the crowd',
     icon: 'style',
   },
   {
     id: 'feat-comfort',
-    title: 'راحة طول اليوم',
-    description: 'خامة خفيفة وتهوية مريحة للاستخدام اليومي',
+    title: 'Everyday Comfort',
+    description: 'Breathable fit built for all-day wear',
     icon: 'comfort',
   },
   {
     id: 'feat-one-of-one',
-    title: 'قطعة فريدة',
-    description: 'محدش لابس نفس الكاب بتاعك',
+    title: 'One of One',
+    description: 'No one else has your cap',
     icon: 'unique',
   },
 ];
@@ -330,53 +342,53 @@ export const APPROACH_FEATURES: FeatureItem[] = [
 export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'faq-delivery',
-    question: 'هل التوصيل متاح لكل محافظات مصر؟',
+    question: 'Do you deliver across Egypt?',
     answer:
-      'نعم، نوصل لكل محافظات مصر مع QP Express. تكلفة الشحن تعتمد على المحافظة، والشحن مجاني للطلبات فوق 1,200 ج.م.',
+      'Yes, to every governorate with QP Express. The rate depends on the governorate, and shipping is free over 1,200 EGP.',
   },
   {
     id: 'faq-size',
-    question: 'إزاي أختار الكاب المناسب ليا؟',
+    question: 'How do I choose the right cap?',
     answer:
-      'اختار كابات القطن المرنة للبس الكاجوال الخفيف، أو كولكشن الأساطير لو بتفضل شكل أمامي ثابت ومنظم. كل منتج موضح فيه نوع الخامة والقصّة بالتفصيل.',
+      'Choose unstructured cotton dad caps for a relaxed, low-profile drape, or our structured Legends silhouette for a crisper front crown. Every product page notes the crown height and fabric weight.',
   },
   {
     id: 'faq-adjustable',
-    question: 'هل الكابات قابلة لتعديل المقاس؟',
+    question: 'Are the caps adjustable?',
     answer:
-      'نعم، كل كابات كابيتال مزودة بحزام خلفي مع قفل معدني متين يناسب مقاسات الرأس من 54 سم حتى 62 سم براحة تامة.',
+      'Yes. All CAPITAL caps feature an adjustable strapback with a brushed metal or brass clasp that comfortably fits head circumferences from 54 cm to 62 cm.',
   },
   {
     id: 'faq-returns',
-    question: 'هل ممكن أستبدل أو أرجّع الكاب؟',
+    question: 'Can I exchange or return my cap?',
     answer:
-      'طبعاً، تقدر تطلب استبدال أو استرجاع خلال 14 يوم من الاستلام بشرط يكون الكاب بحالته الأصلية ولم يُستخدم مع الكرتونة المحكمة.',
+      'You can request an exchange or return within 14 days of delivery as long as the cap is unworn with original tags and rigid shipping box intact.',
   },
   {
     id: 'faq-tracking',
-    question: 'إزاي أتابع حالة طلبي؟',
+    question: 'How can I track my order?',
     answer:
-      'بمجرد خروج طلبك من الاستوديو في القاهرة، بنبعتلك رسالة SMS وواتساب فيها رابط تتبع مباشر مع شركة الشحن لحد باب البيت.',
+      'As soon as your order leaves our Cairo studio, you receive an SMS and WhatsApp link with live QP Express tracking updates right to your door.',
   },
   {
     id: 'faq-payment',
-    question: 'إيه طرق الدفع المتاحة؟',
+    question: 'What payment methods do you accept?',
     answer:
-      'متاح الدفع عند الاستلام في كل المحافظات، بالإضافة للدفع بالبطاقة البنكية (فيزا / ماستركارد) أو إنستاباي.',
+      'We accept Cash on Delivery (COD) nationwide, Visa & Mastercard online payments, Apple Pay, and InstaPay transfers.',
   },
 ];
 
 export const EGYPT_GOVERNORATES = [
-  'القاهرة',
-  'الجيزة',
-  'الإسكندرية',
-  'التجمع الخامس / القاهرة الجديدة',
-  'الشيخ زايد / 6 أكتوبر',
-  'المنصورة',
-  'طنطا',
-  'بورسعيد',
-  'الغردقة',
-  'شرم الشيخ',
-  'الأقصر',
-  'أسوان',
+  'Cairo',
+  'Giza',
+  'Alexandria',
+  'New Cairo / 5th Settlement',
+  'Sheikh Zayed / 6th of October',
+  'Mansoura',
+  'Tanta',
+  'Port Said',
+  'Hurghada',
+  'Sharm El Sheikh',
+  'Luxor',
+  'Aswan',
 ];

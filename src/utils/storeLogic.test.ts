@@ -13,9 +13,9 @@ import {
 } from './storeLogic';
 
 test('formatEGP formats Egyptian pound prices with two decimals', () => {
-  assert.equal(formatEGP(310), '310.00 ج.م');
-  assert.equal(formatEGP(290.5), '290.50 ج.م');
-  assert.equal(formatEGP(-20), '0.00 ج.م');
+  assert.equal(formatEGP(310), 'LE 310.00');
+  assert.equal(formatEGP(290.5), 'LE 290.50');
+  assert.equal(formatEGP(-20), 'LE 0.00');
 });
 
 test('getNextThemeIndex wraps around hero themes cleanly', () => {

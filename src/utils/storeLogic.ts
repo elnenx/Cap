@@ -34,7 +34,7 @@ export interface CheckoutValidationResult {
 
 export function formatEGP(amount: number): string {
   const safe = Number.isFinite(amount) ? Math.max(0, amount) : 0;
-  return `${safe.toFixed(2)} ج.م`;
+  return `LE ${safe.toFixed(2)}`;
 }
 
 export function getNextThemeIndex(currentIndex: number, total: number): number {
@@ -123,20 +123,20 @@ export function validateCheckoutForm(
   const errors: Partial<Record<keyof CheckoutFormInput, string>> = {};
 
   if (!input.fullName.trim() || input.fullName.trim().length < 2) {
-    errors.fullName = 'يرجى إدخال الاسم بالكامل.';
+    errors.fullName = 'Please enter your full name.';
   }
 
   const normalizedPhone = input.phone.replace(/[\s\-()]/g, '');
   if (!/^(\+?20)?0?1[0125]\d{8}$/.test(normalizedPhone)) {
-    errors.phone = 'أدخل رقم موبايل مصري صحيح (مثال: 01012345678).';
+    errors.phone = 'Enter a valid Egyptian mobile number (e.g. 01012345678).';
   }
 
   if (!input.governorate.trim()) {
-    errors.governorate = 'يرجى اختيار المحافظة.';
+    errors.governorate = 'Please select your governorate.';
   }
 
   if (!input.address.trim() || input.address.trim().length < 8) {
-    errors.address = 'يرجى كتابة العنوان بالتفصيل (الشارع، العمارة، الشقة).';
+    errors.address = 'Please enter your full street address and building details.';
   }
 
   return {

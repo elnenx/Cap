@@ -77,6 +77,8 @@ export const FaqAndFooterSection: React.FC<FaqAndFooterSectionProps> = ({
     setOpenId((prev) => (prev === id ? null : id));
   };
 
+  const footerLetters = FOOTER_WORD.split('');
+
   return (
     <div className="w-full bg-[#FCFCFC]">
       {/* FAQ Section */}
@@ -85,13 +87,13 @@ export const FaqAndFooterSection: React.FC<FaqAndFooterSectionProps> = ({
         className="mx-auto max-w-[780px] scroll-mt-24 px-5 pb-24 pt-6 sm:px-8 sm:pb-32"
       >
         <div className="text-center">
-          <span className="text-[14.5px] font-semibold text-[#6B6B6B]">
-            اسألنا
+          <span className="text-[14.5px] font-medium text-[#6B6B6B]">
+            Ask us
           </span>
-          <h2 className="mt-1.5 text-[36px] font-extrabold leading-[1.15] tracking-[-0.02em] text-[#0A0A0A] sm:text-[46px]">
-            إجابات لكل
+          <h2 className="mt-1.5 text-[36px] font-bold leading-[1.08] tracking-[-0.035em] text-[#0A0A0A] sm:text-[46px]">
+            Clear the
             <br />
-            استفساراتك.
+            confusions.
           </h2>
         </div>
 
@@ -109,13 +111,13 @@ export const FaqAndFooterSection: React.FC<FaqAndFooterSectionProps> = ({
                   aria-expanded={isOpen}
                   aria-controls={`faq-panel-${item.id}`}
                   onClick={() => toggleItem(item.id)}
-                  className="flex w-full items-start gap-4 px-5 py-5 text-right focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#0A5CFF] sm:px-6 sm:py-6"
+                  className="flex w-full items-start gap-4 px-5 py-5 text-left focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#0A5CFF] sm:px-6 sm:py-6"
                 >
                   <div className="mt-0.5">
                     <AnimatedFaqBoxIcon isOpen={isOpen} />
                   </div>
                   <div className="flex-1 pt-0.5">
-                    <span className="block text-[16.5px] font-bold leading-snug text-[#0A0A0A] sm:text-[17.5px]">
+                    <span className="block text-[16.5px] font-semibold leading-snug tracking-[-0.015em] text-[#0A0A0A] sm:text-[17.5px]">
                       {item.question}
                     </span>
 
@@ -133,7 +135,7 @@ export const FaqAndFooterSection: React.FC<FaqAndFooterSectionProps> = ({
                           }}
                           className="overflow-hidden"
                         >
-                          <p className="pt-2.5 text-[14.5px] leading-[1.7] text-[#6B6B6B] sm:text-[15.5px]">
+                          <p className="pt-2.5 text-[14.5px] leading-[1.6] text-[#6B6B6B] sm:text-[15.5px]">
                             {item.answer}
                           </p>
                         </motion.div>
@@ -147,15 +149,12 @@ export const FaqAndFooterSection: React.FC<FaqAndFooterSectionProps> = ({
         </div>
       </section>
 
-      {/* Footer with giant Arabic display word, weaving braided white rope, beige & blue caps */}
+      {/* Footer with giant CAPS display letters, weaving braided white rope, beige & blue caps */}
       <footer className="w-full overflow-x-clip bg-[#FCFCFC] pb-12 pt-8">
         <div className="mx-auto max-w-[1040px] px-5 sm:px-8">
-          {/* Giant word artwork with rope weaving behind & in front */}
-          <div
-            dir="ltr"
-            className="relative mx-auto flex h-[175px] w-full max-w-[740px] items-center justify-center sm:h-[245px] md:h-[295px]"
-          >
-            {/* BACK rope segments */}
+          {/* Giant staggered word artwork with braided rope weaving behind C/P and in front of A/S */}
+          <div className="relative mx-auto flex h-[175px] w-full max-w-[760px] items-center justify-center sm:h-[245px] md:h-[295px]">
+            {/* BACK rope segments (behind C and P) */}
             <motion.svg
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -237,19 +236,30 @@ export const FaqAndFooterSection: React.FC<FaqAndFooterSectionProps> = ({
               </g>
             </motion.svg>
 
-            {/* Giant connected Arabic display wordmark rising into place */}
-            <motion.span
-              dir="rtl"
-              initial={{ opacity: 0, y: 42 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.35 }}
-              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display relative z-20 select-none text-[29vw] leading-[0.88] text-[#0A0A0A] sm:text-[196px] md:text-[238px]"
+            {/* Giant staggered individual display letters rising into place */}
+            <div
+              aria-label={FOOTER_WORD}
+              className="relative z-20 flex select-none items-center justify-center"
             >
-              {FOOTER_WORD}
-            </motion.span>
+              {footerLetters.map((char, idx) => (
+                <motion.span
+                  key={`${char}-${idx}`}
+                  initial={{ opacity: 0, y: 48 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.35 }}
+                  transition={{
+                    duration: 0.58,
+                    delay: idx * 0.08,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
+                  className="font-display inline-block text-[33vw] leading-[0.82] tracking-[-0.02em] text-[#0A0A0A] sm:text-[215px] md:text-[265px]"
+                >
+                  {char}
+                </motion.span>
+              ))}
+            </div>
 
-            {/* FRONT rope segments weaving in front of the word */}
+            {/* FRONT rope segments weaving cleanly over A and S */}
             <motion.svg
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -331,41 +341,41 @@ export const FaqAndFooterSection: React.FC<FaqAndFooterSectionProps> = ({
               </g>
             </motion.svg>
 
-            {/* Beige cap resting tilted on the upper left/first side */}
+            {/* Beige cap resting tilted on the upper left letter */}
             <motion.img
               src="/assets/cap-sand.png"
-              alt="كاب بيج رملي فوق الشعار"
+              alt="Beige sand cap resting on the first letter"
               referrerPolicy="no-referrer"
               initial={{ opacity: 0, y: 32, rotate: -26 }}
               whileInView={{ opacity: 1, y: 0, rotate: -18 }}
               viewport={{ once: true, amount: 0.35 }}
               transition={{ duration: 0.6, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              className="pointer-events-none absolute -top-2 left-[6%] z-40 w-[88px] object-contain drop-shadow-[0_10px_14px_rgba(10,10,10,0.22)] sm:left-[9%] sm:top-0 sm:w-[128px] md:left-[8%] md:w-[148px]"
+              className="pointer-events-none absolute -top-2 left-[5%] z-40 w-[92px] object-contain drop-shadow-[0_10px_14px_rgba(10,10,10,0.22)] sm:left-[8%] sm:top-0 sm:w-[132px] md:left-[7%] md:w-[152px]"
             />
 
-            {/* Sky blue cap resting tilted on the lower right side */}
+            {/* Sky blue cap resting tilted on the lower right letter */}
             <motion.img
               src="/assets/cap-sky.png"
-              alt="كاب سماوي بجانب الشعار"
+              alt="Sky blue cap resting on the last letter"
               referrerPolicy="no-referrer"
               initial={{ opacity: 0, y: 36, rotate: 22 }}
               whileInView={{ opacity: 1, y: 0, rotate: 14 }}
               viewport={{ once: true, amount: 0.35 }}
               transition={{ duration: 0.6, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              className="pointer-events-none absolute bottom-0 right-[6%] z-40 w-[96px] object-contain drop-shadow-[0_12px_16px_rgba(10,10,10,0.22)] sm:bottom-1 sm:right-[9%] sm:w-[144px] md:right-[8%] md:w-[168px]"
+              className="pointer-events-none absolute bottom-0 right-[5%] z-40 w-[98px] object-contain drop-shadow-[0_12px_16px_rgba(10,10,10,0.22)] sm:bottom-1 sm:right-[8%] sm:w-[146px] md:right-[7%] md:w-[168px]"
             />
           </div>
 
           {/* Brand wordmark + Stacked mobile / 3-column desktop footer links */}
           <div className="mt-12 grid grid-cols-1 gap-10 md:mt-16 md:grid-cols-4 md:gap-8">
             <div>
-              <span className="font-display text-[22px] text-[#0A0A0A]">
+              <span className="font-display text-[22px] tracking-[0.02em] text-[#0A0A0A]">
                 {BRAND_NAME}
               </span>
             </div>
 
             <div>
-              <h3 className="text-[15px] font-bold text-[#0A0A0A]">الدعم</h3>
+              <h3 className="text-[15px] font-semibold text-[#0A0A0A]">Support</h3>
               <ul className="mt-3.5 space-y-2.5 text-[14.5px] text-[#6B6B6B]">
                 <li>
                   <button
@@ -373,7 +383,7 @@ export const FaqAndFooterSection: React.FC<FaqAndFooterSectionProps> = ({
                     onClick={() => onOpenInfo('shipping')}
                     className="transition-colors hover:text-[#0A0A0A]"
                   >
-                    الشحن والتوصيل
+                    Shipping &amp; Delivery
                   </button>
                 </li>
                 <li>
@@ -382,7 +392,7 @@ export const FaqAndFooterSection: React.FC<FaqAndFooterSectionProps> = ({
                     onClick={() => onOpenInfo('returns')}
                     className="transition-colors hover:text-[#0A0A0A]"
                   >
-                    الاستبدال والاسترجاع
+                    Returns &amp; Exchanges
                   </button>
                 </li>
                 <li>
@@ -391,14 +401,14 @@ export const FaqAndFooterSection: React.FC<FaqAndFooterSectionProps> = ({
                     onClick={() => onOpenInfo('contact')}
                     className="transition-colors hover:text-[#0A0A0A]"
                   >
-                    تواصل معنا
+                    Contact Us
                   </button>
                 </li>
               </ul>
             </div>
 
             <div>
-              <h3 className="text-[15px] font-bold text-[#0A0A0A]">الموقع</h3>
+              <h3 className="text-[15px] font-semibold text-[#0A0A0A]">Site</h3>
               <ul className="mt-3.5 space-y-2.5 text-[14.5px] text-[#6B6B6B]">
                 <li>
                   <button
@@ -406,7 +416,7 @@ export const FaqAndFooterSection: React.FC<FaqAndFooterSectionProps> = ({
                     onClick={() => onNavigate('hero')}
                     className="transition-colors hover:text-[#0A0A0A]"
                   >
-                    الرئيسية
+                    Home
                   </button>
                 </li>
                 <li>
@@ -415,7 +425,7 @@ export const FaqAndFooterSection: React.FC<FaqAndFooterSectionProps> = ({
                     onClick={onOpenCatalog}
                     className="transition-colors hover:text-[#0A0A0A]"
                   >
-                    المنتجات
+                    Products
                   </button>
                 </li>
                 <li>
@@ -424,14 +434,14 @@ export const FaqAndFooterSection: React.FC<FaqAndFooterSectionProps> = ({
                     onClick={() => onNavigate('approach')}
                     className="transition-colors hover:text-[#0A0A0A]"
                   >
-                    عن كابيتال
+                    About
                   </button>
                 </li>
               </ul>
             </div>
 
             <div>
-              <h3 className="text-[15px] font-bold text-[#0A0A0A]">تابعنا</h3>
+              <h3 className="text-[15px] font-semibold text-[#0A0A0A]">Follow</h3>
               <ul className="mt-3.5 space-y-2.5 text-[14.5px] text-[#6B6B6B]">
                 <li>
                   <button
@@ -439,7 +449,7 @@ export const FaqAndFooterSection: React.FC<FaqAndFooterSectionProps> = ({
                     onClick={() => onOpenInfo('contact')}
                     className="transition-colors hover:text-[#0A0A0A]"
                   >
-                    إنستجرام
+                    Instagram
                   </button>
                 </li>
                 <li>
@@ -448,7 +458,7 @@ export const FaqAndFooterSection: React.FC<FaqAndFooterSectionProps> = ({
                     onClick={() => onOpenInfo('contact')}
                     className="transition-colors hover:text-[#0A0A0A]"
                   >
-                    واتساب
+                    WhatsApp
                   </button>
                 </li>
                 <li>
@@ -457,7 +467,7 @@ export const FaqAndFooterSection: React.FC<FaqAndFooterSectionProps> = ({
                     onClick={() => onOpenInfo('contact')}
                     className="transition-colors hover:text-[#0A0A0A]"
                   >
-                    تيك توك
+                    TikTok
                   </button>
                 </li>
               </ul>
@@ -467,21 +477,21 @@ export const FaqAndFooterSection: React.FC<FaqAndFooterSectionProps> = ({
           {/* Thin hairline divider + Legal copyright bar */}
           <div className="mt-14 border-t border-black/[0.08] pt-6">
             <div className="flex flex-col gap-3 text-[13.5px] text-[#6B6B6B] sm:flex-row sm:items-center sm:justify-between">
-              <p>© 2026 {BRAND_NAME}. جميع الحقوق محفوظة</p>
+              <p>© 2026 {BRAND_NAME}. All Rights Reserved</p>
               <div className="flex items-center gap-5">
                 <button
                   type="button"
                   onClick={() => onOpenInfo('terms')}
                   className="transition-colors hover:text-[#0A0A0A]"
                 >
-                  الشروط والأحكام
+                  Terms
                 </button>
                 <button
                   type="button"
                   onClick={() => onOpenInfo('privacy')}
                   className="transition-colors hover:text-[#0A0A0A]"
                 >
-                  سياسة الخصوصية
+                  Privacy Policy
                 </button>
               </div>
             </div>

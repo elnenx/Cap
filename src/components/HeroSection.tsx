@@ -11,7 +11,7 @@ interface HeroSectionProps {
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyThemeCap }) => {
-  // Always starts on Black (index 0); switches ONLY when user clicks the color dots
+  // Always starts on Black (index 0) and switches ONLY when the user clicks the bottom color dots
   const [activeIndex, setActiveIndex] = useState(0);
 
   const sectionRef = useRef<HTMLElement>(null);
@@ -23,7 +23,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyThemeCap }) => {
 
   const activeTheme: HeroTheme = HERO_THEMES[activeIndex];
 
-  // Hero scroll animation: clouds animate & roll upward while the cap rises slowly over the main title
+  // Scroll animation: cumulus clouds billow upward/outward while the floating cap rises slowly over CAPITAL
   useEffect(() => {
     const prefersReduced =
       typeof window !== 'undefined' &&
@@ -40,41 +40,41 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyThemeCap }) => {
         },
       });
 
-      // Main title subtly sinks and softens as the cap glides smoothly over it
+      // Giant title gently sinks and softens as the cap glides slowly over it
       if (titleParallaxRef.current) {
         tl.to(
           titleParallaxRef.current,
-          { y: 54, scale: 0.95, opacity: 0.4, ease: 'none' },
+          { y: 58, scale: 0.94, opacity: 0.36, ease: 'none' },
           0
         );
       }
 
-      // Cap rises slowly upward over the main heading
+      // Floating cap rises slowly upward right across the CAPITAL display word
       if (capParallaxRef.current) {
         tl.to(
           capParallaxRef.current,
-          { y: -175, scale: 1.07, rotate: -3, ease: 'none' },
+          { y: -190, scale: 1.08, rotate: -3, ease: 'none' },
           0
         );
       }
 
-      // Frosted isometric pedestal rises gently with its long fading columns
+      // Sculptural isometric pedestal lifts gently with its fading vertical columns
       if (pedestalRef.current) {
-        tl.to(pedestalRef.current, { y: -72, ease: 'none' }, 0);
+        tl.to(pedestalRef.current, { y: -74, ease: 'none' }, 0);
       }
 
-      // Layered cumulus clouds roll and billow rapidly upward & outward on scroll
+      // Volumetric cumulus clouds roll faster upward & outward than the cap
       if (cloudBackRef.current) {
         tl.to(
           cloudBackRef.current,
-          { yPercent: -52, xPercent: -7, scale: 1.1, ease: 'none' },
+          { yPercent: -52, xPercent: -7, scale: 1.12, ease: 'none' },
           0
         );
       }
       if (cloudFrontRef.current) {
         tl.to(
           cloudFrontRef.current,
-          { yPercent: -78, xPercent: 7, scale: 1.16, ease: 'none' },
+          { yPercent: -78, xPercent: 8, scale: 1.18, ease: 'none' },
           0
         );
       }
@@ -89,10 +89,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyThemeCap }) => {
       ref={sectionRef}
       data-testid="hero-section"
       data-theme={activeTheme.id}
-      className="relative flex min-h-[100svh] w-full flex-col items-center justify-between overflow-x-clip pb-28 pt-[90px] sm:pt-[106px]"
+      className="relative isolate w-full overflow-x-clip"
     >
-      {/* Cross-fading full-bleed background gradients (compositor-only 500ms opacity transition) */}
-      <div className="pointer-events-none absolute inset-0 -z-20 overflow-hidden">
+      {/* Cross-fading full-bleed 3-stop atmospheric backdrop (compositor-only 500ms opacity transition) */}
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         {HERO_THEMES.map((theme, idx) => (
           <div
             key={theme.id}
@@ -100,61 +100,64 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyThemeCap }) => {
             className="absolute inset-0 transition-opacity duration-500 ease-in-out"
             style={{
               opacity: idx === activeIndex ? 1 : 0,
-              background: `linear-gradient(180deg, ${theme.gradientFrom} 0%, ${theme.gradientTo} 46%, ${theme.gradientTo} 86%, #FCFCFC 100%)`,
+              background: `linear-gradient(180deg, ${theme.gradientTop} 0%, ${theme.gradientTop} 15%, ${theme.gradientMid} 44%, ${theme.gradientBottom} 76%, ${theme.gradientMid} 89%, #FCFCFC 100%)`,
             }}
           />
         ))}
       </div>
 
-      {/* Main centered editorial hero composition */}
-      <div className="relative z-10 flex w-full max-w-[1120px] flex-1 flex-col items-center justify-start px-4 text-center">
-        {/* 1. Badge + Giant Arabic Display Title */}
+      {/* Primary 100svh Viewport Composition: Badge, CAPITAL, Floating Cap, Emerging Bottom Cube + Clouds, Controls */}
+      <div className="relative z-10 flex h-[100svh] min-h-[700px] w-full flex-col items-center px-4 pt-[94px] text-center sm:pt-[106px]">
+        {/* 1. Badge pill + Giant condensed rounded display title */}
         <div
           ref={titleParallaxRef}
           className="relative z-10 flex flex-col items-center will-change-transform"
         >
           <div
-            className="inline-flex items-center gap-2 rounded-full bg-white/75 py-1 pl-3.5 pr-1 backdrop-blur-sm transition-colors duration-500 ease-in-out"
-            style={{ border: `1px solid ${activeTheme.badgeBorder}` }}
+            className="inline-flex items-center gap-2 rounded-full py-1 pl-1 pr-3.5 backdrop-blur-sm transition-colors duration-500 ease-in-out"
+            style={{
+              backgroundColor: activeTheme.badgeBg,
+              border: `1px solid ${activeTheme.badgeBorder}`,
+            }}
           >
             <span
-              className="rounded-full px-2.5 py-0.5 text-[12px] font-bold leading-snug transition-colors duration-500 ease-in-out"
+              className="rounded-full px-2.5 py-0.5 text-[12px] font-semibold leading-snug transition-colors duration-500 ease-in-out"
               style={{
                 backgroundColor: activeTheme.badgeChipBg,
                 color: activeTheme.badgeChipText,
               }}
             >
-              جديد
+              New
             </span>
             <span
-              className="text-[13px] font-semibold transition-colors duration-500 ease-in-out"
+              className="text-[13px] font-medium tracking-[-0.01em] transition-colors duration-500 ease-in-out"
               style={{ color: activeTheme.badgeText }}
             >
-              كابات إصدار محدود
+              Limited edition caps
             </span>
           </div>
 
           <h1
-            className="font-display mt-3 select-none text-[24vw] leading-[0.9] transition-colors duration-500 ease-in-out sm:text-[17vw] md:text-[148px] lg:text-[182px]"
+            className="font-display mt-3 select-none text-[21.5vw] leading-[0.88] tracking-[-0.01em] transition-colors duration-500 ease-in-out sm:text-[15.5vw] md:text-[136px] lg:text-[164px]"
             style={{ color: activeTheme.titleColor }}
           >
             {BRAND_NAME}
           </h1>
         </div>
 
-        {/* 2. Floating Cap (strictly positioned above title layer so it glides smoothly over the title on scroll) */}
+        {/* 2. Floating 3/4 Cap (strictly above title layer so it rises slowly over CAPITAL on scroll) */}
         <div
           ref={capParallaxRef}
-          className="relative z-30 -mt-3 flex w-full items-center justify-center sm:-mt-5 md:-mt-7 will-change-transform"
+          className="relative z-30 mt-2 flex w-full items-center justify-center sm:mt-3 will-change-transform"
         >
-          <div className="animate-cap-float relative h-[225px] w-[265px] sm:h-[285px] sm:w-[335px] md:h-[325px] md:w-[375px]">
+          <div className="animate-cap-float relative h-[225px] w-[265px] sm:h-[268px] sm:w-[318px] md:h-[296px] md:w-[350px]">
             {HERO_THEMES.map((theme, idx) => (
               <img
                 key={theme.id}
                 src={theme.image}
-                alt={`كاب ${BRAND_NAME} ${theme.label} إصدار محدود`}
+                alt={`${BRAND_NAME} ${theme.label} limited edition cap`}
                 referrerPolicy="no-referrer"
-                className="pointer-events-none absolute inset-0 h-full w-full object-contain drop-shadow-[0_24px_24px_rgba(10,10,10,0.2)] transition-opacity duration-500 ease-in-out"
+                className="pointer-events-none absolute inset-0 h-full w-full object-contain drop-shadow-[0_26px_26px_rgba(10,10,10,0.22)] transition-opacity duration-500 ease-in-out"
                 style={{
                   opacity: idx === activeIndex ? 1 : 0,
                 }}
@@ -163,45 +166,48 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyThemeCap }) => {
           </div>
         </div>
 
-        {/* 3. Sculptural Frosted Isometric Cube Pedestal + Seamless Vertical Columns + Layered Clouds */}
-        <div className="relative -mt-8 flex w-full flex-col items-center sm:-mt-10 md:-mt-12">
-          {/* Back drifting cumulus cloud bank */}
+        {/* 3. Sculptural Frosted Isometric Cube Emerging from Bottom of Viewport + Volumetric Cumulus Clouds */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-[-142px] flex flex-col items-center sm:bottom-[-165px]">
+          {/* Back billowing cumulus cloud bank peeking above and behind the cube */}
           <div
             ref={cloudBackRef}
             aria-hidden="true"
-            className="pointer-events-none absolute -top-10 left-1/2 z-10 w-[142vw] max-w-[1660px] -translate-x-1/2 opacity-90 will-change-transform"
+            className="pointer-events-none absolute -top-24 left-1/2 z-10 w-[160vw] max-w-[1860px] -translate-x-1/2 [mask-image:linear-gradient(to_bottom,transparent_0%,black_20%,black_78%,transparent_100%)] will-change-transform sm:-top-28"
           >
             <img
               src="/assets/clouds-2.png"
               alt=""
               referrerPolicy="no-referrer"
-              className="animate-cloud-left h-[225px] w-full object-cover sm:h-[270px]"
+              className="animate-cloud-left h-[285px] w-full object-cover opacity-95 sm:h-[350px]"
             />
           </div>
 
-          {/* Precision-aligned Isometric Frosted Glass Cube Pedestal extending smoothly into soft columns */}
+          {/* Wide Isometric Frosted Pedestal emerging cleanly from bottom edge and continuing into soft vertical columns */}
           <div
             ref={pedestalRef}
-            className="relative z-20 flex flex-col items-center will-change-transform"
+            className="relative z-20 flex w-full justify-center will-change-transform"
           >
-            <div className="relative w-[300px] sm:w-[370px] md:w-[420px]">
+            <div className="relative w-[92vw] max-w-[430px] sm:w-[480px] sm:max-w-none md:w-[540px]">
               <svg
-                viewBox="0 0 600 660"
+                viewBox="0 0 600 580"
                 className="h-auto w-full overflow-visible"
                 aria-hidden="true"
               >
                 <defs>
+                  {/* Top diamond: subtle warmer/darker apex fading down to bright ivory/white front */}
                   <linearGradient
                     id={`cubeTop-${activeTheme.id}`}
-                    x1="0%"
+                    x1="55%"
                     y1="0%"
-                    x2="100%"
+                    x2="35%"
                     y2="100%"
                   >
-                    <stop offset="0%" stopColor={activeTheme.cubeTopStart} />
-                    <stop offset="100%" stopColor={activeTheme.cubeTopEnd} />
+                    <stop offset="0%" stopColor={activeTheme.cubeTopApex} />
+                    <stop offset="55%" stopColor={activeTheme.cubeTopBase} />
+                    <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.96" />
                   </linearGradient>
 
+                  {/* Left vertical column: bright sunlit face dissolving softly into #FCFCFC below fold */}
                   <linearGradient
                     id={`cubeLeft-${activeTheme.id}`}
                     x1="0%"
@@ -209,159 +215,149 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBuyThemeCap }) => {
                     x2="0%"
                     y2="100%"
                   >
-                    <stop offset="0%" stopColor={activeTheme.cubeLeftStart} />
-                    <stop offset="46%" stopColor={activeTheme.cubeLeftMid} />
+                    <stop offset="0%" stopColor={activeTheme.cubeLeftTop} />
+                    <stop offset="52%" stopColor={activeTheme.cubeLeftBottom} />
                     <stop offset="94%" stopColor="#FCFCFC" stopOpacity="0" />
                   </linearGradient>
 
+                  {/* Right vertical column: noticeably darker shaded facet creating sharp architectural depth */}
                   <linearGradient
                     id={`cubeRight-${activeTheme.id}`}
                     x1="0%"
                     y1="0%"
-                    x2="0%"
+                    x2="15%"
                     y2="100%"
                   >
-                    <stop offset="0%" stopColor={activeTheme.cubeRightStart} />
-                    <stop offset="46%" stopColor={activeTheme.cubeRightMid} />
+                    <stop offset="0%" stopColor={activeTheme.cubeRightTop} />
+                    <stop offset="56%" stopColor={activeTheme.cubeRightBottom} />
                     <stop offset="94%" stopColor="#FCFCFC" stopOpacity="0" />
                   </linearGradient>
 
-                  <linearGradient
-                    id="cubeEdgeHighlight"
-                    x1="0%"
-                    y1="0%"
-                    x2="100%"
-                    y2="0%"
-                  >
-                    <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.45" />
-                    <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.98" />
-                    <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.45" />
-                  </linearGradient>
-
                   <filter
-                    id="capContactShadow"
+                    id="pedestalCapGlow"
                     x="-25%"
                     y="-40%"
                     width="150%"
                     height="180%"
                   >
-                    <feGaussianBlur stdDeviation="14" />
+                    <feGaussianBlur stdDeviation="16" />
                   </filter>
                 </defs>
 
-                {/* Left continuous isometric face & column */}
+                {/* Left continuous isometric face & fading vertical column */}
                 <polygon
-                  points="52,150 300,274 300,655 52,550"
+                  points="40,148 300,278 300,578 40,468"
                   fill={`url(#cubeLeft-${activeTheme.id})`}
                 />
 
-                {/* Right continuous isometric face & column */}
+                {/* Right continuous shaded isometric face & fading vertical column */}
                 <polygon
-                  points="548,150 300,274 300,655 548,550"
+                  points="560,148 300,278 300,578 560,468"
                   fill={`url(#cubeRight-${activeTheme.id})`}
                 />
 
-                {/* Top frosted glass isometric diamond face */}
+                {/* Top frosted diamond face */}
                 <polygon
-                  points="300,26 548,150 300,274 52,150"
+                  points="300,18 560,148 300,278 40,148"
                   fill={`url(#cubeTop-${activeTheme.id})`}
                 />
 
-                {/* Soft diffused floating cap shadow centered on top diamond face */}
+                {/* Very subtle soft ambient shadow centered on the top diamond */}
                 <ellipse
                   cx="300"
-                  cy="148"
-                  rx="116"
-                  ry="40"
+                  cy="144"
+                  rx="112"
+                  ry="36"
                   fill="#0A0A0A"
-                  fillOpacity="0.11"
-                  filter="url(#capContactShadow)"
+                  fillOpacity="0.06"
+                  filter="url(#pedestalCapGlow)"
                 />
 
-                {/* Crisp specular glass bevels */}
+                {/* Crisp specular architectural edges */}
                 <polyline
-                  points="52,150 300,26 548,150"
+                  points="40,148 300,278 560,148"
                   fill="none"
-                  stroke="#FFFFFF"
-                  strokeOpacity="0.88"
-                  strokeWidth="2.2"
+                  stroke={activeTheme.cubeEdge}
+                  strokeWidth="2.4"
                 />
                 <polyline
-                  points="52,150 300,274 548,150"
+                  points="40,148 300,18 560,148"
                   fill="none"
-                  stroke="url(#cubeEdgeHighlight)"
-                  strokeWidth="2.6"
+                  stroke={activeTheme.cubeEdge}
+                  strokeOpacity="0.65"
+                  strokeWidth="1.6"
                 />
                 <line
                   x1="300"
-                  y1="274"
+                  y1="278"
                   x2="300"
-                  y2="560"
-                  stroke="#FFFFFF"
-                  strokeOpacity="0.58"
-                  strokeWidth="2"
+                  y2="500"
+                  stroke={activeTheme.cubeEdge}
+                  strokeOpacity="0.5"
+                  strokeWidth="1.8"
                 />
               </svg>
             </div>
           </div>
 
-          {/* Front cumulus clouds overlapping pedestal base */}
+          {/* Front volumetric cumulus clouds wrapping the left shoulder and lower pedestal edges */}
           <div
             ref={cloudFrontRef}
             aria-hidden="true"
-            className="pointer-events-none absolute top-24 left-1/2 z-30 w-[148vw] max-w-[1740px] -translate-x-1/2 will-change-transform"
+            className="pointer-events-none absolute top-[26px] left-1/2 z-30 w-[166vw] max-w-[1920px] -translate-x-1/2 [mask-image:linear-gradient(to_bottom,transparent_0%,black_20%,black_78%,transparent_100%)] will-change-transform sm:top-[48px]"
           >
             <img
               src="/assets/clouds-1.png"
               alt=""
               referrerPolicy="no-referrer"
-              className="animate-cloud-right h-[225px] w-full object-cover opacity-95 sm:h-[265px]"
+              className="animate-cloud-right h-[280px] w-full object-cover opacity-95 sm:h-[340px]"
             />
           </div>
+        </div>
 
-          {/* 4. Bottom interactive row: manual 3-color dots switcher + Buy Now button */}
-          <div className="relative z-40 -mt-56 flex items-center justify-center gap-3 sm:-mt-64">
-            <div
-              role="group"
-              aria-label="اختر لون الكاب"
-              className="inline-flex h-[48px] items-center gap-2.5 rounded-full bg-black/[0.24] px-4 backdrop-blur-md shadow-[0_8px_24px_rgba(10,10,10,0.09)]"
-            >
-              {HERO_THEMES.map((theme, idx) => {
-                const isActive = idx === activeIndex;
-                return (
-                  <button
-                    key={theme.id}
-                    type="button"
-                    aria-label={`لون ${theme.label}`}
-                    aria-pressed={isActive}
-                    onClick={() => setActiveIndex(idx)}
-                    className={`relative h-[23px] w-[23px] rounded-full transition-transform duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5CFF] ${
-                      isActive
-                        ? 'scale-105 ring-[2.5px] ring-white shadow-sm'
-                        : 'opacity-85 hover:scale-105 hover:opacity-100'
-                    }`}
-                    style={{ backgroundColor: theme.dotColor }}
-                  />
-                );
-              })}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => onBuyThemeCap(activeTheme.productId)}
-              className="inline-flex h-[48px] items-center gap-2 rounded-full bg-black/[0.28] px-5 text-[14.5px] font-bold text-white backdrop-blur-md shadow-[0_8px_24px_rgba(10,10,10,0.09)] transition-all duration-200 hover:bg-black/[0.42] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5CFF] whitespace-nowrap shrink-0"
-            >
-              <ShoppingBag className="h-[16px] w-[16px]" strokeWidth={2.1} />
-              <span>اطلب الآن</span>
-            </button>
+        {/* 4. Bottom Interactive Row: Manual 3-color dots switcher + Buy Now pill */}
+        <div className="absolute bottom-7 left-1/2 z-40 flex -translate-x-1/2 items-center justify-center gap-3 sm:bottom-9">
+          <div
+            role="group"
+            aria-label="Choose cap color"
+            className="inline-flex h-[46px] items-center gap-2.5 rounded-full bg-[#7A7A7D]/45 px-3.5 backdrop-blur-md shadow-[0_8px_24px_rgba(10,10,10,0.08)]"
+          >
+            {HERO_THEMES.map((theme, idx) => {
+              const isActive = idx === activeIndex;
+              return (
+                <button
+                  key={theme.id}
+                  type="button"
+                  aria-label={`Select ${theme.label} theme`}
+                  aria-pressed={isActive}
+                  onClick={() => setActiveIndex(idx)}
+                  className={`relative h-[22px] w-[22px] rounded-full transition-transform duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5CFF] ${
+                    isActive
+                      ? 'scale-105 ring-[2.5px] ring-white shadow-sm'
+                      : 'opacity-90 hover:scale-105 hover:opacity-100'
+                  }`}
+                  style={{ backgroundColor: theme.dotColor }}
+                />
+              );
+            })}
           </div>
+
+          <button
+            type="button"
+            onClick={() => onBuyThemeCap(activeTheme.productId)}
+            className="inline-flex h-[46px] items-center gap-2 rounded-full bg-[#76767A]/65 px-5 text-[14.5px] font-semibold text-white backdrop-blur-md shadow-[0_8px_24px_rgba(10,10,10,0.09)] transition-all duration-200 hover:bg-[#5E5E62]/80 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A5CFF] whitespace-nowrap shrink-0"
+          >
+            <ShoppingBag className="h-[15.5px] w-[15.5px]" strokeWidth={2.1} />
+            <span>Buy now</span>
+          </button>
         </div>
       </div>
 
-      {/* Seamless fade into #FCFCFC canvas */}
+      {/* Seamless transition buffer below 100svh fold so pedestal columns dissolve cleanly into #FCFCFC */}
+      <div aria-hidden="true" className="pointer-events-none h-[175px] w-full" />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 bg-gradient-to-b from-transparent to-[#FCFCFC]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-24 bg-gradient-to-b from-transparent to-[#FCFCFC]"
       />
     </section>
   );

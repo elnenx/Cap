@@ -100,20 +100,20 @@ export const LifestyleAndFeaturesSection: React.FC<
               className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"
             />
 
-            {/* Bottom editorial stack */}
-            <div className="absolute bottom-7 right-6 z-10 flex flex-col items-start sm:bottom-9 sm:right-9">
-              <span className="text-[13px] font-bold text-white/85">
+            {/* Bottom-left editorial stack */}
+            <div className="absolute bottom-7 left-6 z-10 flex flex-col items-start sm:bottom-9 sm:left-9">
+              <span className="text-[12.5px] font-semibold uppercase tracking-[0.12em] text-white/85">
                 {BRAND_NAME}
               </span>
-              <h3 className="font-display mt-0.5 text-[42px] leading-[1] text-white sm:text-[50px]">
+              <h3 className="font-display mt-0.5 text-[42px] leading-[0.95] tracking-[-0.01em] text-white sm:text-[50px]">
                 {tile.title}
               </h3>
               <button
                 type="button"
                 onClick={() => onShopCategory(tile.category)}
-                className="mt-4 inline-flex h-10 items-center justify-center rounded-full bg-white px-6 text-[14px] font-bold text-[#0A0A0A] shadow-sm transition-all duration-200 hover:bg-[#F1F1F3] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white whitespace-nowrap"
+                className="mt-4 inline-flex h-10 items-center justify-center rounded-full bg-white px-6 text-[14px] font-semibold text-[#0A0A0A] shadow-sm transition-all duration-200 hover:bg-[#F1F1F3] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white whitespace-nowrap"
               >
-                تسوّق
+                Shop
               </button>
             </div>
           </div>
@@ -126,18 +126,18 @@ export const LifestyleAndFeaturesSection: React.FC<
         className="mx-auto max-w-[960px] scroll-mt-24 px-5 pb-20 pt-20 sm:px-8 sm:pb-28 sm:pt-28"
       >
         <div className="flex flex-col items-center text-center">
-          <span className="text-[14.5px] font-semibold text-[#6B6B6B]">
-            أسلوبنا
+          <span className="text-[14.5px] font-medium text-[#6B6B6B]">
+            Our approach
           </span>
-          <h2 className="mt-1.5 text-[34px] font-extrabold leading-[1.12] tracking-[-0.02em] text-[#0A0A0A] sm:text-[46px]">
-            راحة وشياكة
+          <h2 className="mt-1.5 text-[34px] font-bold leading-[1.08] tracking-[-0.035em] text-[#0A0A0A] sm:text-[46px]">
+            Comfort &amp; Looks
           </h2>
 
           {/* Floating Black Cap with soft blurred shadow */}
           <div className="my-10 flex flex-col items-center sm:my-14">
             <img
               src="/assets/cap-black.png"
-              alt="كاب كابيتال أسود مطفي طافي"
+              alt="Floating CAPITAL matte black cap"
               referrerPolicy="no-referrer"
               className="animate-cap-float h-auto w-[250px] object-contain drop-shadow-[0_22px_24px_rgba(10,10,10,0.2)] sm:w-[320px]"
             />
@@ -166,7 +166,7 @@ export const LifestyleAndFeaturesSection: React.FC<
               <div className="mb-5 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#0A5CFF]/[0.07]">
                 {renderFeatureIcon(feat.icon)}
               </div>
-              <h3 className="text-[18px] font-bold text-[#0A0A0A]">
+              <h3 className="text-[18px] font-bold tracking-[-0.02em] text-[#0A0A0A]">
                 {feat.title}
               </h3>
               <p className="mt-1 text-[15px] leading-relaxed text-[#6B6B6B]">
